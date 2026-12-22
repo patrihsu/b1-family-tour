@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>B1 5F · 家的漫遊</title>
+  <meta name="description" content="漫遊 B1 / 5F V7.4，兩房兩衛及雙人玻璃書房。互動設計圖、3D 漫遊、原圖對照與全戶剖視導覽。">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgZmlsbD0iIzI4MjIxYiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQsMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y2ZTZjZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0yIDQwVjEzTDIwIDN2MzdNOCA0MFYxN2w2LTN2MjZtNi0zMCAxNyA5djIxTTI1LjUgMTN2MjdtNS44LTI0djI0TTEgNDBoMzciLz48L3N2Zz4K" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js"
+    }
+  }
+  </script>
+</head>
+<body>
+<main id="tour" class="fit-mode" data-view="album" aria-label="B1 5F 空間導覽">
+
+  <header>
+    <button id="home" type="button" aria-label="回到玄關設計圖">
+      <b>B1</b><span>5F · 兩房兩衛及雙人書房</span>
+    </button>
+    <nav id="levels" aria-label="導覽模式">
+      <button id="album" type="button" aria-pressed="true">設計圖</button>
+      <button id="inside" type="button" aria-pressed="false">3D 漫遊</button>
+      <button id="doll" type="button" aria-pressed="false">全戶剖視</button>
+    </nav>
+    <div id="tools">
+      <button id="fold" type="button" aria-haspopup="dialog" aria-expanded="false">
+        <i data-icon="grid"></i><span>空間總覽</span>
+      </button>
+      <button id="more" type="button" aria-label="更多選項" aria-controls="menu" aria-expanded="false">
+        <i data-icon="more"></i>
+      </button>
+    </div>
+    <div id="menu" hidden>
+      <button id="light" type="button" aria-pressed="false"><i data-icon="moon"></i><span>切換晚間燈光</span></button>
+      <button id="markPhotos" type="button" aria-pressed="false"><i data-icon="pin"></i><span>顯示互動標記</span></button>
+      <button id="audio" type="button" aria-pressed="false"><i data-icon="soundoff"></i><span>播放背景音樂</span></button>
+      <button id="fit" type="button" aria-pressed="true"><i data-icon="fit"></i><span>填滿視窗顯示</span></button>
+      <button id="full" type="button"><i data-icon="full"></i><span>全螢幕</span></button>
+      <button id="clean" type="button"><i data-icon="eye"></i><span>隱藏介面</span></button>
+    </div>
+  </header>
+
+  <section id="scene" aria-label="空間視圖">
+    <div id="stage">
+      <div id="photos">
+        <div id="frame">
+          <img id="photo" alt="玄關望向客廳" src="./assets/views/01.jpg" fetchpriority="high" draggable="false">
+        </div>
+        <div id="photoNote" aria-live="polite"></div>
+      </div>
+      <canvas id="world" hidden aria-label="第一人稱 3D 漫遊，可拖曳轉向和使用 WASD 移動"></canvas>
+      <canvas id="exterior" hidden aria-label="B1 5F 全戶 3D 剖視模型"></canvas>
+    </div>
+
+    <div id="spots" aria-label="視角熱點"></div>
+
+    <div id="aerial">
+      <div id="pins"></div>
+      <div id="adjust">
+        <button id="spin" type="button" title="自動環繞" aria-pressed="false" aria-label="自動環繞"><i data-icon="spin"></i></button>
+        <button id="bird" type="button" title="垂直俯視" aria-label="垂直俯視"><i data-icon="top"></i></button>
+        <button id="mark" type="button" title="隱藏標示" aria-pressed="true" aria-label="隱藏標示"><i data-icon="pin"></i></button>
+        <b></b>
+        <button id="smaller" type="button" title="縮小" aria-label="縮小"><i data-icon="minus"></i></button>
+        <button id="larger" type="button" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+        <button id="origin" type="button" title="重設視角" aria-label="重設視角"><i data-icon="reset"></i></button>
+      </div>
+      <div id="pending" hidden><span class="loader"></span>正在載入 3D 模型</div>
+    </div>
+
+    <button id="mini" type="button" aria-label="在平面圖上查看目前位置">
+      <span class="miniInner"></span>
+    </button>
+
+    <div id="matchPanel" hidden>
+      <img id="original" alt="設計原圖" draggable="false">
+      <div class="splitRule" aria-hidden="true"><b>‹　›</b></div>
+      <div class="splitLegend" aria-hidden="true"><span>設計原圖</span><span>即時 3D</span></div>
+      <input type="range" id="split" min="0" max="100" value="50" aria-label="左右拖曳，對照設計原圖與 3D 模型">
+    </div>
+
+    <div id="walkTools">
+      <button id="match" type="button" aria-pressed="false" title="從設計圖視角比對 3D">
+        <i data-icon="fit"></i><span>原圖對照</span>
+      </button>
+      <div id="joystick" aria-label="拖曳搖桿行走"><i></i><b></b></div>
+      <div id="walkHint">拖曳轉向　點地面移動　W A S D 行走</div>
+    </div>
+
+    <div id="robotMap" hidden>
+      <div id="rmSvgWrap"></div>
+      <span id="rmText">掃地機器人待機中</span>
+    </div>
+
+    <div id="acBar" hidden>
+      <span id="acTemp">26.0°C</span>
+      <button id="acUnit" type="button" aria-pressed="true">冷氣運轉中</button>
+      <button id="acDn" type="button" aria-label="調低設定溫度">−</button>
+      <span id="acSet">24°</span>
+      <button id="acUp" type="button" aria-label="調高設定溫度">＋</button>
+      <button id="acFan" type="button">風速：中</button>
+      <i class="acScale" aria-hidden="true"></i>
+      <span class="acEnds">17°　30°</span>
+    </div>
+
+    <div id="sunBar" hidden>
+      <span class="sunTitle">日照時間</span>
+      <input type="range" id="sunTime" min="5" max="21" step="0.25" value="14" aria-label="時間">
+      <output id="sunLabel">14:00</output>
+    </div>
+
+    <div id="sceneActions">
+      <button id="studyDoor" type="button" hidden><i data-icon="slide"></i><span>開書房門</span></button>
+      <button id="acBtn" class="ico" type="button" aria-pressed="false" title="冷氣氣流模擬" aria-label="冷氣氣流模擬" hidden><i data-icon="air"></i><span>冷氣模擬</span></button>
+      <button id="robotBtn" class="ico" type="button" aria-pressed="false" title="啟動掃地機器人" aria-label="啟動掃地機器人" hidden><i data-icon="robot"></i><span>啟動掃地機器人</span></button>
+      <button id="dayNight" class="ico" type="button" aria-pressed="false" title="日夜與日照時間" aria-label="日夜與日照時間" hidden><i data-icon="sun"></i><span>切換時間</span></button>
+      <button id="zoneLamp" class="ico" type="button" aria-pressed="true" title="室內燈光" aria-label="室內燈光" hidden><i data-icon="bulb"></i><span>室內燈光</span></button>
+      <button id="zoneDrape" class="ico" type="button" aria-pressed="false" title="拉開窗簾" aria-label="拉開窗簾" hidden><i data-icon="drapesopen"></i><span>拉開窗簾</span></button>
+      <button id="expand" type="button" title="放大欣賞" aria-label="放大欣賞"><i data-icon="full"></i></button>
+    </div>
+
+    <button id="restore" type="button" title="回到導覽" aria-label="回到導覽"><i data-icon="shrink"></i><span>回到導覽</span></button>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="loading" hidden><div><span class="loader"></span><span>正在建立 3D 空間</span><button id="cancel" type="button">取消</button></div></div>
+    <b id="timeline"></b>
+  </section>
+
+  <footer>
+    <div class="roomMeta">
+      <button id="plan" type="button" title="開啟平面圖" aria-label="開啟平面圖"><i data-icon="map"></i></button>
+      <div class="type">
+        <div id="english" class="kicker">Entrance</div>
+        <h1 id="name" aria-live="polite">玄關</h1>
+      </div>
+    </div>
+    <div id="views" role="group" aria-label="切換視角">
+      <button id="prev" type="button" title="上一個視角" aria-label="上一個視角"><i data-icon="prev"></i></button>
+      <div id="angles"></div>
+      <button id="next" type="button" title="下一個視角" aria-label="下一個視角"><i data-icon="next"></i></button>
+    </div>
+    <div id="journey">
+      <button id="play" type="button" aria-label="自動導覽" title="自動導覽"><i data-icon="play"></i><span>自動導覽</span></button>
+      <button id="nextRoom" type="button">
+        <span><small>下一個空間</small><strong id="destination">客廳</strong></span>
+        <i data-icon="arrow"></i>
+      </button>
+    </div>
+
+    <div id="caption">
+      <div class="kicker">RESIDENCE B1 · 5F</div>
+      <h1>全戶剖視</h1>
+    </div>
+    <div id="aerialNote">拖曳旋轉，滾輪縮放。點選房間走進室內。</div>
+    <button id="begin" type="button"><i data-icon="foot"></i><span>從玄關走入</span><i data-icon="arrow"></i></button>
+  </footer>
+
+  <dialog id="mapWindow" aria-labelledby="planTitle">
+    <div class="dialogHead">
+      <h2 id="planTitle">空間總覽</h2>
+      <div>
+        <button id="gridTab" type="button" aria-pressed="true">照片</button>
+        <button id="planTab" type="button" aria-pressed="false">平面圖</button>
+      </div>
+      <button id="close" type="button" aria-label="關閉空間總覽"><i data-icon="close"></i></button>
+    </div>
+    <div id="drawer"><nav id="strip" aria-label="選擇空間"></nav></div>
+    <div id="largeMap" hidden></div>
+    <div class="mapFoot">
+      <span id="here"></span>
+      <span id="mapAction"></span>
+    </div>
+  </dialog>
+
+</main>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
