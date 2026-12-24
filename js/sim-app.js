@@ -15,6 +15,7 @@ const els = {
   camBtns: [...document.querySelectorAll('.sim-cam-bar button[data-cam]')],
   presetSelect: $('presetSelect'),
   liveBadge: $('liveBadge'),
+  toggleXray: $('toggleXray'),
   toggleTrails: $('toggleTrails'),
   toggleWalls: $('toggleWalls'),
   toggleDetail: $('toggleDetail'),
@@ -45,13 +46,14 @@ const els = {
 
 const state = {
   planId: 'C',
-  dayId: 7, // Default D07 週日 (家人訪茶 + 滑雪整備)
+  dayId: 7, // Default D07 週日 (瑜伽伸展 + 家人訪茶 + 滑雪整備)
   residentId: 'yingwen',
-  simSec: hms(16, 8, 0), // Start in lively afternoon like 間日 preview
+  simSec: hms(9, 0, 30), // Opens at lively 09:00 morning scene (映文瑜伽伸展 + 致宇沙發看球賽!)
   playing: true,
   speed: 180,
   compareOpen: false,
   catFilter: 'all',
+  xrayOn: true,
   trailsOn: true,
   wallsStanding: false,
   detailOn: true,
@@ -308,6 +310,11 @@ els.presetSelect.addEventListener('change', () => {
 });
 
 // Viewport toggles
+els.toggleXray.addEventListener('click', () => {
+  state.xrayOn = !state.xrayOn;
+  els.toggleXray.setAttribute('aria-pressed', String(state.xrayOn));
+  engine.setXrayStorage(state.xrayOn);
+});
 els.toggleTrails.addEventListener('click', () => {
   state.trailsOn = !state.trailsOn;
   els.toggleTrails.setAttribute('aria-pressed', String(state.trailsOn));
@@ -410,5 +417,6 @@ function loop(now) {
 }
 
 // Boot
+engine.setXrayStorage(state.xrayOn);
 reloadSchedule(false);
 requestAnimationFrame(loop);
