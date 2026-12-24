@@ -1,6 +1,6 @@
 // 間日 · B1 5F AI 住戶生活模擬主控程式
-import { PLANS, RESIDENTS, DAYS, getDaySchedule, computePlanComparison, fmtTime, hms } from './sim-data.js';
-import { createSimEngine } from './sim-engine.js';
+import { PLANS, RESIDENTS, DAYS, getDaySchedule, computePlanComparison, fmtTime, hms } from './sim-data.js?v=812';
+import { createSimEngine } from './sim-engine.js?v=812';
 
 const $ = id => document.getElementById(id);
 

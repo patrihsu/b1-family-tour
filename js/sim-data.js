@@ -731,14 +731,18 @@ export function getDaySchedule(planId, dayId) {
       note: isPackDay
         ? (isV80 ? '直接於 C1 行李深櫃取出 27 吋行李箱與冬衣，在玄關 182 cm 寬敞區一次打包。' : 'V7.4 原案需從次臥將 27 吋箱拖至客廳打包，動線折返。')
         : '在雙人書房北席進行設計圖審稿與視訊會議，雙人並坐仍有充足桌寬。',
-      stateChips: isPackDay ? (isV80 ? ['C1 行李 80×75', '開箱動線 182 cm'] : ['次臥搬運折返']) : ['雙人書房 240×65 cm'],
-      compareNote: isPackDay ? (isV80 ? '省去跨房搬運重箱，出門前 3 步即達大門。' : '原案行李須從次臥穿越餐廳才能出門。') : '透明玻璃引進客廳採光，久坐不壓迫。',
+      stateChips: isPackDay ? (isV80 ? ['C1 行李 80×75', '開箱動線 182 cm'] : ['次臥搬運折返']) : (isV80 ? ['開放書桌 260×65 cm'] : ['玻璃書房 240×65 cm']),
+      compareNote: isPackDay ? (isV80 ? '省去跨房搬運重箱，出門前 3 步即達大門。' : '原案行李須從次臥穿越餐廳才能出門。') : (isV80 ? '開放式書桌直接銜接客廳採光與 85 吋電視景深，久坐不壓迫。' : '透明玻璃引進客廳採光，久坐不壓迫。'),
     },
     { start: hms(10, 15) + shift, anchor: 'study_a', title: '專注遠距工作', category: 'living', note: '持續於書房處理設計與專案工作。', stateChips: ['遠距辦公中'] },
     { start: hms(12, 10) + shift, anchor: 'kitchen_stove', title: '簡易午餐料理', category: 'kitchen', note: '快速在廚房加熱健康便當與燙青菜。', stateChips: ['待洗 2 件'] },
     { start: hms(12, 35) + shift, anchor: 'dining_a', title: '午間用餐', category: 'kitchen', note: '在餐桌享用午餐。', stateChips: ['餐桌 150×85 cm'] },
     { start: hms(13, 15) + shift, anchor: 'sofa_a', title: '午休小憩', category: 'living', note: '在方塊模組沙發短暫閉目養神 25 分鐘。', stateChips: ['午間充電'] },
-    { start: hms(13, 48) + shift, anchor: 'study_a', title: '下午專案與視訊會議', category: 'living', note: '關上長虹玻璃拉門降低廚房與公區回音。', stateChips: ['長虹玻璃拉門閉合'] },
+    {
+      start: hms(13, 48) + shift, anchor: 'study_a', title: '下午專案與視訊會議', category: 'living',
+      note: isV80 ? '於 V8.1 開放式雙人書房佩戴降噪耳機視訊會議，視線開闊直望客廳與陽台綠意。' : '關上長虹玻璃拉門降低廚房與公區回音。',
+      stateChips: isV80 ? ['開放式雙人書房', '桌至櫃 123 cm'] : ['長虹玻璃拉門閉合'],
+    },
     {
       start: hms(17, 40) + shift,
       anchor: isV80 ? 'c4_utility' : 'work_balcony',

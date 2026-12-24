@@ -11,7 +11,7 @@ import { RenderPass } from '../vendor/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from '../vendor/jsm/postprocessing/GTAOPass.js';
 import { OutputPass } from '../vendor/jsm/postprocessing/OutputPass.js';
 import { SMAAPass } from '../vendor/jsm/postprocessing/SMAAPass.js';
-import { RESIDENTS, ANCHORS } from './sim-data.js';
+import { RESIDENTS, ANCHORS } from './sim-data.js?v=812';
 
 const PLAN_TO_3D_Z = py => 9.0 - py;
 
