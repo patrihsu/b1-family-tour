@@ -1041,6 +1041,9 @@ dialog#mapWindow::backdrop {
   gap: 18px;
   align-items: start;
 }
+.storage-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .storage-card {
   margin: 0;
   background: #fffdf9;

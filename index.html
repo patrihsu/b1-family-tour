@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f5f0">
-  <title>B1 5F V8.0 · 家的漫遊</title>
-  <meta name="description" content="漫遊 B1 / 5F V8.0 玄關深櫃 C 案，兩房兩衛及雙人玻璃書房。互動設計圖、收納牆分層、3D 漫遊、全戶剖視與 AI 住戶生活模擬。">
+  <title>B1 5F V8.1 · 家的漫遊</title>
+  <meta name="description" content="漫遊 B1 / 5F V8.1 開放式雙人書房與玄關深櫃，兩房兩衛及窗邊臥榻。互動設計圖、尺寸圖說、3D 漫遊、全戶剖視與 AI 住戶生活模擬。">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgZmlsbD0iIzI4MjIxYiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQsMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y2ZTZjZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0yIDQwVjEzTDIwIDN2MzdNOCA0MFYxN2w2LTN2MjZtNi0zMCAxNyA5djIxTTI1LjUgMTN2MjdtNS44LTI0djI0TTEgNDBoMzciLz48L3N2Zz4K" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
   <script type="importmap">
@@ -17,11 +17,11 @@
   </script>
 </head>
 <body>
-<main id="tour" class="fit-mode" data-view="album" aria-label="B1 5F V8.0 空間導覽">
+<main id="tour" class="fit-mode" data-view="album" aria-label="B1 5F V8.1 空間導覽">
 
   <header>
     <button id="home" type="button" aria-label="回到玄關設計圖">
-      <b>B1</b><span>5F V8.0 · 玄關深櫃 C 案</span>
+      <b>B1</b><span>5F V8.1 · 開放式雙人書房</span>
     </button>
     <nav id="levels" aria-label="導覽模式">
       <button id="album" type="button" aria-pressed="true">設計圖</button>
@@ -167,21 +167,25 @@
       <div>
         <button id="gridTab" type="button" aria-pressed="true">照片</button>
         <button id="planTab" type="button" aria-pressed="false">平面圖</button>
-        <button id="storageTab" type="button" aria-pressed="false">V8.0 收納牆</button>
+        <button id="storageTab" type="button" aria-pressed="false">V8.1 圖說與收納牆</button>
       </div>
       <button id="close" type="button" aria-label="關閉空間總覽"><i data-icon="close"></i></button>
     </div>
     <div id="drawer"><nav id="strip" aria-label="選擇空間"></nav></div>
     <div id="largeMap" hidden></div>
     <div id="storagePanel" hidden>
-      <div class="storage-grid">
-        <figure class="storage-card">
-          <img src="./assets/plans/v8-floorplan.jpg" alt="B1 / 5F V8.0 玄關深櫃 C 案平面配置圖" loading="lazy">
-          <figcaption><strong>V8.0 玄關深櫃 C 案平面圖</strong> · 室內 30 坪 · 落塵區深 220 cm · 末端通道約 148 cm</figcaption>
+      <div class="storage-grid storage-grid-3">
+        <figure class="storage-card" data-view-id="15">
+          <img src="./assets/plans/v8-floorplan.jpg" alt="B1 / 5F V8.1 開放式雙人書房全戶平面圖" loading="lazy">
+          <figcaption><strong>V8.1 全戶平面配置圖</strong> · 開放式雙人書房 · 天花高 3.50 m</figcaption>
         </figure>
-        <figure class="storage-card">
+        <figure class="storage-card" data-view-id="14">
+          <img src="./assets/plans/v81-study-detail.jpg" alt="B1 / 5F V8.1 客廳與開放式雙人書房尺寸附圖" loading="lazy">
+          <figcaption><strong>客廳與開放式雙人書房尺寸圖</strong> · 雙人桌 260×65 · 淺櫃 30 · 臥榻 140×60</figcaption>
+        </figure>
+        <figure class="storage-card" data-view-id="16">
           <img src="./assets/plans/v8-storage-wall.png" alt="玄關收納牆下層俯視圖與正面分層圖" loading="lazy">
-          <figcaption><strong>玄關收納牆 C1–C4（280 × 75 × 330 cm）</strong> · 兩只 27 吋行李箱、球袋、兩組 180 cm 雪板、吸塵器與掃具</figcaption>
+          <figcaption><strong>玄關收納牆 C1–C4（280 × 75 × 330 cm）</strong> · 行李、球具、雪板與家事機具</figcaption>
         </figure>
       </div>
     </div>

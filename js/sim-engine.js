@@ -356,13 +356,13 @@ export function createSimEngine({ canvas, onSelectResident }) {
   addBox(0.62, 1.56, 8.83, 8.90, 0, 1.36, mats.walnut);
   addBox(1.40, 1.44, 8.79, 8.84, 0.92, 1.12, mats.dark, detailGroup);
 
-  // Glass study partition (refined slim frame, matched nicely to cutaway elevation)
-  addBox(4.285, 4.305, 0.0, 3.15, 0.02, 1.68, mats.glass, root, { cast: false });
-  [0.02, 1.56, 3.13].forEach(gy => addBox(4.28, 4.31, gy - 0.014, gy + 0.014, 0, 1.70, mats.dark));
-  addBox(4.28, 4.31, 0.0, 3.15, 1.68, 1.705, mats.dark);
-  addBox(4.30, 5.42, 3.135, 3.155, 0.02, 1.68, mats.flutedGlass, root, { cast: false });
-  addBox(4.30, 5.42, 3.13, 3.16, 1.68, 1.705, mats.dark);
-  addBox(5.40, 5.43, 3.13, 3.16, 0, 1.70, mats.dark);
+  // Old V7.4 L-shaped glass study partition (ONLY in Plan A/B; removed in V8.1 Open Dual Study!)
+  addBox(4.285, 4.305, 0.0, 3.15, 0.02, 1.68, mats.glass, v74Group, { cast: false });
+  [0.02, 1.56, 3.13].forEach(gy => addBox(4.28, 4.31, gy - 0.014, gy + 0.014, 0, 1.70, mats.dark, v74Group));
+  addBox(4.28, 4.31, 0.0, 3.15, 1.68, 1.705, mats.dark, v74Group);
+  addBox(4.30, 5.42, 3.135, 3.155, 0.02, 1.68, mats.flutedGlass, v74Group, { cast: false });
+  addBox(4.30, 5.42, 3.13, 3.16, 1.68, 1.705, mats.dark, v74Group);
+  addBox(5.40, 5.43, 3.13, 3.16, 0, 1.70, mats.dark, v74Group);
 
   // South windows curb + subtle sheer linen curtain edges + glass balcony rail
   addBox(0, 12.0, -0.03, 0.03, 0, 0.07, mats.dark);
@@ -470,9 +470,9 @@ export function createSimEngine({ canvas, onSelectResident }) {
   detailGroup.add(mbMirror);
   addRounded(9.96, 10.48, 4.72, 5.08, 0.02, 0.42, 0.10, mats.porcelain);
 
-  // Study framed art (sits cleanly inside 1.38m east wall)
-  addBox(6.51, 6.55, 0.95, 2.25, 0.78, 1.32, mats.walnut, detailGroup);
-  addBox(6.49, 6.51, 0.99, 2.21, 0.81, 1.29, mats.art, detailGroup, { cast: false });
+  // Old V7.4 study framed art (replaced by 30cm back shallow cabinet & walnut shelves in V8.1)
+  addBox(6.51, 6.55, 0.95, 2.25, 0.78, 1.32, mats.walnut, v74Group);
+  addBox(6.49, 6.51, 0.99, 2.21, 0.81, 1.29, mats.art, v74Group, { cast: false });
 
   // Bedroom wardrobes, vanity desk & work balcony washer/dryer
   addRounded(10.18, 12.0, 3.84, 4.40, 0, 1.98, 0.012, mats.taupe);
@@ -493,7 +493,7 @@ export function createSimEngine({ canvas, onSelectResident }) {
   detailGroup.add(drum2);
 
   // ══════════════════════════════════════════════════════════════
-  // LOAD ALL 11 SCULPTED BINARY .GLB MODELS VIA GLTFLoader!
+  // LOAD SCULPTED BINARY .GLB MODELS VIA GLTFLoader!
   // ══════════════════════════════════════════════════════════════
   const gltfLoader = new GLTFLoader();
 
@@ -504,9 +504,8 @@ export function createSimEngine({ canvas, onSelectResident }) {
       node.receiveShadow = true;
       const m = node.material;
       if (!m) return;
-      // Add subtle tactile bouclé bump & velvet sheen to fabric materials
       const name = (m.name || '').toLowerCase();
-      if (name.includes('sofa') || name.includes('pillow') || name.includes('linen') || name.includes('throw') || name.includes('shirt')) {
+      if (name.includes('sofa') || name.includes('pillow') || name.includes('linen') || name.includes('throw') || name.includes('shirt') || name.includes('daybed')) {
         m.bumpMap = fabricBumpTex;
         m.bumpScale = 0.003;
         m.needsUpdate = true;
@@ -534,7 +533,7 @@ export function createSimEngine({ canvas, onSelectResident }) {
     root.add(obj);
   });
 
-  // Travertine Island + Walnut Dining Table + 4 Wishbone Chairs (both V8.0 and V7.4 positions!)
+  // Travertine Island + Walnut Dining Table + 4 Wishbone Chairs (both V8.1 and V7.4 positions!)
   loadGLB('dining_set.glb', obj => {
     const v80Dining = obj;
     v80Dining.position.set(2.60, 0, PLAN_TO_3D_Z(5.025));
@@ -545,10 +544,15 @@ export function createSimEngine({ canvas, onSelectResident }) {
     v74Group.add(v74Dining);
   });
 
-  // Dual Study Desk + Sculpted Ergonomic Chairs
+  // V8.1 Open Dual Study (260x65 waterfall desk, caramel chairs, 30cm back cabinet, 140x60 window daybed)
+  loadGLB('study_v81.glb', obj => {
+    v80Group.add(obj);
+  });
+
+  // V7.4 Legacy Glass Study (240x65 desk + black office chairs, shown only in Plan A/B)
   loadGLB('study_set.glb', obj => {
     obj.position.set(4.68, 0, PLAN_TO_3D_Z(1.62));
-    root.add(obj);
+    v74Group.add(obj);
   });
 
   // Master Suite Bed + Draped Duvet + Fluted Nightstand
@@ -690,11 +694,11 @@ export function createSimEngine({ canvas, onSelectResident }) {
   let labelOverlayEl = null;
 
   function setLayout(layout) {
-    v80Group.visible = layout === 'v80';
+    v80Group.visible = layout !== 'v74';
     v74Group.visible = layout === 'v74';
     markDirty();
   }
-  setLayout('v80');
+  setLayout('v81');
 
   function setXrayStorage(on) {
     v80DoorPanels.forEach(m => {

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f5f1">
-  <title>間日 · B1 5F AI 住戶空間模擬</title>
-  <meta name="description" content="以 AI 虛擬住戶模擬 B1 / 5F V7.4 原案與 V8.0 玄關深櫃 C 案的 56 天日常動線、收納效率與空間好用度。">
+  <title>間日 · B1 5F V8.1 AI 住戶空間模擬</title>
+  <meta name="description" content="以 AI 虛擬住戶模擬 B1 / 5F V7.4 原案與 V8.1 開放式雙人書房＋玄關深櫃 C 案的 56 天日常動線、收納效率與空間好用度。">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgZmlsbD0iIzFmNTEzZiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQsMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y2ZjVmMSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0yIDQwVjEzTDIwIDN2MzdNOCA0MFYxN2w2LTN2MjZtNi0zMCAxNyA5djIxTTI1LjUgMTN2MjdtNS44LTI0djI0TTEgNDBoMzciLz48L3N2Zz4K" type="image/svg+xml">
   <link rel="stylesheet" href="./css/sim.css">
   <script type="importmap">
@@ -23,7 +23,7 @@
     <div class="sim-brand">
       <h1>間日</h1>
       <span class="sim-sep"></span>
-      <span class="sim-project">B1 / 5F · V8.0 空間檢視</span>
+      <span class="sim-project">B1 / 5F · V8.1 開放式書房</span>
       <a class="sim-back" href="./index.html" title="回到 B1 / 5F 設計圖與 3D 漫遊">← 回到空間導覽</a>
     </div>
     <nav class="sim-plans" aria-label="模擬方案切換">
@@ -56,7 +56,7 @@
             <option value="entry">玄關落塵與深櫃牆</option>
             <option value="living">客廳沙發與電視牆</option>
             <option value="island">水槽中島與餐桌</option>
-            <option value="study">雙人玻璃書房</option>
+            <option value="study">開放式雙人書房與臥榻</option>
             <option value="master">主臥與更衣區</option>
           </select>
         </div>
@@ -64,7 +64,7 @@
         <!-- Optional Compare Overlay (對照A同任務) -->
         <aside id="compareCard" class="sim-compare-card" hidden>
           <div class="cmp-head">
-            <strong>V8.0 C 改案 vs V7.4 A 原案 · 同任務對照</strong>
+            <strong>V8.1 C 改案 vs V7.4 A 原案 · 同任務對照</strong>
             <button type="button" id="cmpQuickSwap" title="快速切換 C 改案與 A 原案格局">切換檢視原案</button>
           </div>
           <div id="cmpMetrics" class="cmp-grid"></div>
@@ -75,7 +75,7 @@
 
         <!-- Bottom-Right Viewport Toggles -->
         <div class="sim-view-toggles" role="group" aria-label="顯示選項">
-          <button type="button" id="toggleXray" aria-pressed="true" title="透視 V8.0 深櫃內行李、球具、雪板與吸塵器">透視收納</button>
+          <button type="button" id="toggleXray" aria-pressed="true" title="透視 V8.1 深櫃內行李、球具、雪板與吸塵器">透視收納</button>
           <button type="button" id="toggleTrails" aria-pressed="true">移動軌跡</button>
           <button type="button" id="toggleWalls" aria-pressed="false">立起牆面</button>
           <button type="button" id="toggleDetail" aria-pressed="true">細緻</button>
@@ -120,7 +120,7 @@
 
     <!-- Right Sidebar: Resident State & Event Timeline -->
     <aside class="sim-sidebar" aria-label="住戶狀態與今日事件">
-      <div id="planSubtitle" class="sb-subtitle">C 改案 (V8.0) / 玄關深櫃收納牆</div>
+      <div id="planSubtitle" class="sb-subtitle">C 改案 (V8.1) / 開放式雙人書房＋玄關深櫃</div>
 
       <div id="residentTabs" class="sb-residents" role="tablist" aria-label="切換住戶"></div>
 

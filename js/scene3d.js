@@ -458,46 +458,54 @@ export function createSceneEngine({ walkCanvas, dollCanvas, onRoomChange, onPose
   // Pantry cabinets east of guest bath
   addBox(5.55, 7.36, 7.75, 8.85, 0, 3.05, mats.taupeCab);
 
-  // ── 4. DUAL GLASS STUDY (雙人書房) ──
-  // Matte-black steel glass frame (West clear glass)
-  addBox(4.28, 4.32, 0.0, 3.16, 0, 0.035, mats.darkMetal);
-  addBox(4.28, 4.32, 0.0, 3.16, CEIL_H - 0.05, CEIL_H, mats.darkMetal);
-  [0.02, 1.56, 3.12].forEach(gy => addBox(4.28, 4.32, gy - 0.02, gy + 0.02, 0, CEIL_H, mats.darkMetal));
-  addBox(4.29, 4.31, 0.02, 3.12, 0.035, CEIL_H - 0.05, mats.clearGlass, root, { cast: false, receive: false });
-
-  // North fluted glass fixed panel + animated sliding fluted glass door
-  addBox(4.30, 6.58, 3.13, 3.18, CEIL_H - 0.06, CEIL_H, mats.darkMetal);
-  addBox(4.30, 5.42, 3.13, 3.17, 0.0, CEIL_H - 0.06, mats.flutedGlass, root, { cast: false, receive: false });
-  addBox(4.30, 4.34, 3.12, 3.18, 0, CEIL_H, mats.darkMetal);
-  addBox(5.40, 5.44, 3.12, 3.18, 0, CEIL_H, mats.darkMetal);
-
+  // ── 4. V8.1 OPEN DUAL STUDY (開放式雙人書房：無玻璃隔間、260×65 雙人長桌、30 cm 淺櫃＋層板、140×60 窗邊臥榻) ──
   const studyDoorGroup = new THREE.Group();
   root.add(studyDoorGroup);
-  addBox(5.44, 6.54, 3.13, 3.17, 0.02, CEIL_H - 0.06, mats.flutedGlass, studyDoorGroup, { cast: false, receive: false });
-  addBox(5.44, 5.48, 3.12, 3.18, 0.02, CEIL_H - 0.06, mats.darkMetal, studyDoorGroup);
-  addBox(6.50, 6.54, 3.12, 3.18, 0.02, CEIL_H - 0.06, mats.darkMetal, studyDoorGroup);
-  addBox(5.44, 6.54, 3.12, 3.18, 0.02, 0.06, mats.darkMetal, studyDoorGroup);
-  // Sliding door animation state (0 = closed, 1 = slid open to west behind fixed panel)
   let studyDoorTarget = 0, studyDoorProg = 0;
 
-  // Cantilevered walnut dual desk (240 × 65 × 74 cm)
-  addBox(4.34, 4.99, 0.42, 2.82, 0.70, 0.75, mats.walnut);
-  // 2 monitors + stands facing east
-  [1.08, 2.18].forEach(my => {
-    addBox(4.46, 4.50, my - 0.28, my + 0.28, 0.88, 1.24, mats.darkMetal);
-    addBox(4.42, 4.50, my - 0.04, my + 0.04, 0.75, 0.88, mats.darkMetal);
-    addBox(4.68, 4.82, my - 0.18, my + 0.18, 0.75, 0.768, mats.darkMetal); // keyboard
+  // Waterfall walnut dual desk (260 × 65 × 75 cm)
+  addBox(4.34, 4.99, 0.35, 2.95, 0.70, 0.75, mats.walnut);
+  addBox(4.34, 4.99, 0.35, 0.41, 0.0, 0.70, mats.walnut); // south waterfall leg
+  addBox(4.34, 4.99, 2.89, 2.95, 0.0, 0.70, mats.walnut); // north waterfall leg
+  // Warm linear wood pendant light suspended above dual desk
+  addBox(4.62, 4.70, 0.65, 2.65, 2.04, 2.09, mats.walnut);
+  addBox(4.64, 4.68, 0.68, 2.62, 2.025, 2.045, mats.orbLight, root, { cast: false, receive: false });
+  addBox(4.65, 4.67, 0.92, 0.94, 2.09, CEIL_H, mats.darkMetal, root, { cast: false });
+  addBox(4.65, 4.67, 2.38, 2.40, 2.09, CEIL_H, mats.darkMetal, root, { cast: false });
+
+  // 2 sleek aluminum laptops + mugs facing West toward 85" TV
+  const laptopMat = new THREE.MeshStandardMaterial({ color: 0xb7bcc0, roughness: 0.25, metalness: 0.7 });
+  [1.18, 2.26].forEach(my => {
+    addBox(4.60, 4.84, my - 0.17, my + 0.17, 0.75, 0.766, laptopMat); // base
+    const lid = addBox(4.58, 4.60, my - 0.17, my + 0.17, 0.766, 0.99, laptopMat);
+    if (lid) lid.rotation.z = 0.22;
+    addCyl(4.78, my + 0.28, 0.036, 0.032, 0.75, 0.85, mats.ceramic, 12);
   });
-  // 2 ergonomic office chairs
-  [1.08, 2.18].forEach(cy => {
-    addCyl(5.46, cy, 0.24, 0.24, 0.44, 0.49, mats.darkMetal, 16);
-    addCyl(5.46, cy, 0.03, 0.03, 0.08, 0.44, mats.darkMetal, 10);
-    addCyl(5.46, cy, 0.28, 0.28, 0.02, 0.06, mats.darkMetal, 5);
-    addBox(5.68, 5.73, cy - 0.21, cy + 0.21, 0.49, 0.96, mats.darkMetal);
+
+  // 2 warm caramel leather swivel chairs
+  const cognacMat = new THREE.MeshStandardMaterial({ color: 0x9e5f34, roughness: 0.58 });
+  [1.18, 2.26].forEach(cy => {
+    addCyl(5.40, cy, 0.24, 0.24, 0.43, 0.49, cognacMat, 18);
+    addCyl(5.40, cy, 0.03, 0.03, 0.06, 0.43, mats.darkMetal, 10);
+    addCyl(5.40, cy, 0.28, 0.28, 0.02, 0.055, mats.darkMetal, 5);
+    addBox(5.60, 5.66, cy - 0.22, cy + 0.22, 0.49, 0.92, cognacMat);
+    addBox(5.36, 5.62, cy - 0.24, cy - 0.19, 0.49, 0.68, cognacMat);
+    addBox(5.36, 5.62, cy + 0.19, cy + 0.24, 0.49, 0.68, cognacMat);
   });
-  // Framed ink landscape painting on east study wall
-  addBox(6.51, 6.55, 0.92, 2.28, 1.24, 2.02, mats.walnut);
-  addBox(6.49, 6.51, 0.96, 2.24, 1.28, 1.98, mats.inkArt, root, { cast: false });
+
+  // East back shallow cabinet (後櫃深 30 cm, stopping before daybed) + 2 backlit floating walnut shelves
+  addBox(6.26, 6.56, 0.72, 3.10, 0.04, 0.78, mats.linen);
+  addBox(6.26, 6.54, 0.72, 3.10, 0.0, 0.04, mats.darkMetal);
+  [1.48, 1.94].forEach(sh => {
+    addBox(6.32, 6.56, 1.65, 2.95, sh, sh + 0.045, mats.walnut);
+    addBox(6.36, 6.54, 1.68, 2.92, sh - 0.016, sh, mats.coveLight, root, { cast: false, receive: false });
+  });
+  addCyl(6.40, 1.15, 0.075, 0.10, 0.78, 1.06, mats.ceramic, 16); // stoneware vase on back cabinet
+
+  // South Window Daybed (窗邊臥榻 140 × 60 cm)
+  addBox(5.08, 6.48, 0.08, 0.68, 0.0, 0.36, mats.taupeCab); // drawer base
+  addBox(5.08, 6.48, 0.08, 0.68, 0.36, 0.46, mats.sofa); // upholstered cushion
+  addBox(6.30, 6.46, 0.16, 0.60, 0.46, 0.74, mats.pillowBrown); // lumbar bolster pillow
 
   // ── 5. KITCHEN (廚房) ──
   addBox(7.48, 10.55, 7.53, 8.18, 0, 0.86, mats.walnut); // lower cabinets

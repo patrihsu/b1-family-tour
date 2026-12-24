@@ -412,8 +412,8 @@ function setView(nextView) {
   els.walkCanvas.hidden = nextView !== 'inside';
   els.dollCanvas.hidden = nextView !== 'doll';
 
-  // Context-aware scene action buttons
-  els.studyDoor.hidden = !is3D;
+  // Context-aware scene action buttons (V8.1 removes glass study sliding door)
+  if (els.studyDoor) els.studyDoor.hidden = true;
   els.acBtn.hidden = !is3D;
   els.robotBtn.hidden = !is3D;
   els.dayNight.hidden = !is3D;
@@ -515,7 +515,7 @@ function openOverview(tab = 'grid') {
   els.largeMap.hidden = !isPlan;
   if (els.storagePanel) els.storagePanel.hidden = !isStorage;
   if (isStorage) {
-    els.mapAction.textContent = '點擊圖面可在主視窗放大檢視 V8.0 原圖';
+    els.mapAction.textContent = '點擊圖面可在主視窗放大檢視 V8.1 原圖';
   }
   if (!els.dialog.open) els.dialog.showModal();
   els.fold.setAttribute('aria-expanded', 'true');
@@ -529,11 +529,12 @@ els.mini.addEventListener('click', () => openOverview('plan'));
 els.gridTab.addEventListener('click', () => openOverview('grid'));
 els.planTab.addEventListener('click', () => openOverview('plan'));
 els.storageTab?.addEventListener('click', () => openOverview('storage'));
-els.storagePanel?.querySelectorAll('.storage-card').forEach((card, idx) => {
+els.storagePanel?.querySelectorAll('.storage-card').forEach(card => {
   card.addEventListener('click', () => {
+    const vid = Number(card.dataset.viewId) || 15;
     els.dialog.close();
     setView('album');
-    goToPhoto(idx === 0 ? 14 : 15);
+    goToPhoto(vid);
   });
 });
 els.close.addEventListener('click', () => els.dialog.close());

@@ -107,7 +107,7 @@ function renderCompareCard() {
   els.compareBtn.setAttribute('aria-pressed', String(state.compareOpen));
   if (!state.compareOpen) return;
   const cmp = computePlanComparison(state.dayId);
-  els.cmpQuickSwap.textContent = state.planId === 'A' ? '切回 C 改案 (V8.0)' : '切換檢視 A 原案 (V7.4)';
+  els.cmpQuickSwap.textContent = state.planId === 'A' ? '切回 C 改案 (V8.1)' : '切換檢視 A 原案 (V7.4)';
   els.cmpMetrics.innerHTML = cmp.highlights.map(h => `
     <div class="cmp-row">
       <div><span>${h.label}</span><br><b>${h.value}</b></div>

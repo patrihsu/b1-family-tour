@@ -1,8 +1,7 @@
-// Interactive architectural SVG floorplan for B1 / 5F V8.0 玄關深櫃 C 案
+// Interactive architectural SVG floorplan for B1 / 5F V8.1 開放式雙人書房
 // Used for both #mini (top-left live minimap in 3D Walkthrough) and #largeMap (空間總覽 modal)
 import { rooms } from './data.js';
 
-// SVG coordinate mapping: x = px, y = 9.0 - py (so North Y=9.0 is top, South Y=-1.2 is bottom)
 const VB = { x: -0.45, y: -0.35, w: 12.90, h: 10.95 };
 const sy = py => 9.0 - py;
 
@@ -27,10 +26,12 @@ function buildFloorplanSVG(mini = false) {
       <text x="0.41" y="${sy(5.09)}">C3</text>
       <text x="0.41" y="${sy(4.46)}">C4</text>
     </g>
-    <g font-family="system-ui, sans-serif" font-size="0.18" fill="#5e554a" text-anchor="middle" pointer-events="none">
+    <g font-family="system-ui, sans-serif" font-size="0.17" fill="#5e554a" text-anchor="middle" pointer-events="none">
       <text x="1.52" y="${sy(6.88)}">148 cm</text>
       <text x="1.70" y="${sy(5.08)}">182 cm</text>
       <text x="6.66" y="${sy(5.08)}">156 cm</text>
+      <text x="5.78" y="${sy(0.32)}" font-size="0.15">臥榻 140×60</text>
+      <text x="5.66" y="${sy(1.70)}" font-size="0.15">桌至櫃 123</text>
     </g>`;
 
   return `<svg viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -45,7 +46,7 @@ function buildFloorplanSVG(mini = false) {
     </defs>
 
     <!-- Main interior floor slab -->
-    <polygon points="0,0 4.65,0 4.65,1.05 5.45,1.05 5.45,0.78 10.60,0.78 10.60,0.78 12.00,0.78 12.00,9.00 0,9.00" fill="#ebe3d5"/>
+    <polygon points="0,0 4.65,0 4.65,1.05 5.45,1.05 5.45,0.78 10.60,0.78 12.00,0.78 12.00,9.00 0,9.00" fill="#ebe3d5"/>
     <rect x="0" y="0" width="12.0" height="9.0" fill="url(#fp-tile-${mini ? 'm' : 'l'})" opacity="0.7"/>
 
     <!-- Entry dust-drop zone (落塵區 深 220 cm) -->
@@ -67,11 +68,11 @@ function buildFloorplanSVG(mini = false) {
 
     <!-- Architectural furniture linework -->
     <g fill="#d3c8b6" stroke="#6d6152" stroke-width="${fsw}">
-      <!-- V8.0 B1 Shoe Cabinet (130 x 38 cm, incl. fold-down bench) -->
+      <!-- V8.1 B1 Shoe Cabinet (130 x 38 cm, incl. fold-down bench) -->
       <rect x="0.04" y="${sy(8.88)}" width="0.38" height="1.28" fill="#cfc3b0"/>
-      <!-- V8.0 B2 Electronic Wardrobe Reserve (60 x 70 cm) -->
+      <!-- V8.1 B2 Electronic Wardrobe Reserve (60 x 70 cm) -->
       <rect x="0.04" y="${sy(7.60)}" width="0.70" height="0.60" fill="#32464f" stroke="#1e2d33"/>
-      <!-- V8.0 C1–C4 Deep Storage Wall (280 x 75 x 330 cm) -->
+      <!-- V8.1 C1–C4 Deep Storage Wall (280 x 75 x 330 cm) -->
       <rect x="0.04" y="${sy(7.00)}" width="0.75" height="0.80" fill="#b7d4c4" stroke="#4f6c5d"/>
       <rect x="0.04" y="${sy(6.20)}" width="0.75" height="0.75" fill="#e5cba0" stroke="#7d6744"/>
       <rect x="0.04" y="${sy(5.45)}" width="0.75" height="0.60" fill="#bad0e3" stroke="#536b80"/>
@@ -104,10 +105,14 @@ function buildFloorplanSVG(mini = false) {
       <rect x="4.65" y="${sy(4.50)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
       <rect x="5.30" y="${sy(4.50)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
 
-      <!-- Dual study desk (240 x 65) + 2 chairs -->
-      <rect x="4.38" y="${sy(2.80)}" width="0.65" height="2.40" fill="#8f6c4a"/>
-      <rect x="5.28" y="${sy(2.40)}" width="0.46" height="0.46" rx="0.08" fill="#4f4b46"/>
-      <rect x="5.28" y="${sy(1.25)}" width="0.46" height="0.46" rx="0.08" fill="#4f4b46"/>
+      <!-- V8.1 Open Dual Study (NO glass partition!): 260 x 65 desk, 2 caramel chairs, 30cm back cabinet, 140 x 60 window daybed -->
+      <rect x="4.34" y="${sy(2.95)}" width="0.65" height="2.60" fill="#8f6c4a"/>
+      <rect x="5.22" y="${sy(2.48)}" width="0.48" height="0.46" rx="0.08" fill="#a86a3e"/>
+      <rect x="5.22" y="${sy(1.40)}" width="0.48" height="0.46" rx="0.08" fill="#a86a3e"/>
+      <!-- Back shallow cabinet (深 30 cm, stopping before daybed) -->
+      <rect x="6.26" y="${sy(3.10)}" width="0.30" height="2.38" fill="#d9d0c1"/>
+      <!-- Window Daybed (窗邊臥榻 140 x 60 cm) -->
+      <rect x="5.08" y="${sy(0.68)}" width="1.40" height="0.60" rx="0.04" fill="#dfd5c3" stroke="#857562"/>
 
       <!-- Kitchen pantry & single-wall counter -->
       <rect x="5.55" y="${sy(8.30)}" width="1.80" height="0.60" fill="#cfc3b0"/>
@@ -158,30 +163,18 @@ function buildFloorplanSVG(mini = false) {
 
     <!-- Door swing arcs -->
     <g fill="none" stroke="#857869" stroke-width="0.03" opacity="0.8">
-      <!-- Front door -->
       <line x1="0.62" y1="${sy(8.85)}" x2="0.62" y2="${sy(7.92)}" stroke="#5c4b3a" stroke-width="0.045"/>
       <path d="M0.62,${sy(7.92)} A0.93,0.93 0 0,0 1.55,${sy(8.85)}"/>
-      <!-- Kitchen to work balcony -->
       <path d="M10.60,${sy(7.52)} A0.76,0.76 0 0,1 11.36,${sy(6.76)}"/>
-      <!-- Guest bath -->
       <path d="M2.65,${sy(6.48)} A0.68,0.68 0 0,0 3.33,${sy(7.16)}"/>
-      <!-- Master bath -->
       <path d="M9.06,${sy(4.45)} A0.72,0.72 0 0,1 9.78,${sy(5.17)}"/>
     </g>
 
-    <!-- Structural & glass walls -->
+    <!-- Exterior glazing (NO glass study partition in V8.1!) -->
     <g fill="none" stroke-linecap="square">
-      <!-- Glass study partition (clear west + fluted north) -->
-      <line x1="4.30" y1="${sy(0.0)}" x2="4.30" y2="${sy(3.15)}" stroke="#4e7386" stroke-width="0.08"/>
-      <line x1="4.30" y1="${sy(3.15)}" x2="6.58" y2="${sy(3.15)}" stroke="#4e7386" stroke-width="0.08"/>
-
-      <!-- South floor-to-ceiling windows -->
       <line x1="0.0" y1="${sy(0.0)}" x2="12.0" y2="${sy(0.0)}" stroke="#6e91a3" stroke-width="0.12"/>
-      <!-- Landscape balcony glass railing -->
       <line x1="0.0" y1="${sy(-1.18)}" x2="3.60" y2="${sy(-1.18)}" stroke="#586770" stroke-width="0.07"/>
       <line x1="3.60" y1="${sy(-1.18)}" x2="3.60" y2="${sy(0.0)}" stroke="#586770" stroke-width="0.07"/>
-
-      <!-- Work balcony east frosted screen -->
       <line x1="12.00" y1="${sy(4.45)}" x2="12.00" y2="${sy(8.20)}" stroke="#7b8d94" stroke-width="0.12"/>
     </g>
 
@@ -221,10 +214,8 @@ function buildFloorplanSVG(mini = false) {
       <line x1="7.48" y1="${sy(3.50)}" x2="9.42" y2="${sy(3.50)}"/>
     </g>
 
-    <!-- Invisible clickable room polygons -->
     ${hits}
 
-    <!-- Live camera FOV cone + position dot -->
     <g class="fp-cone" transform="translate(2,5) rotate(0)">
       <path d="M0,0 L-0.78,-1.55 A1.72,1.72 0 0,1 0.78,-1.55 Z" fill="#b96d2c" fill-opacity="0.30"/>
       <circle cx="0" cy="0" r="${mini ? 0.34 : 0.24}" fill="#ffffff" stroke="#8e613e" stroke-width="${sw}"/>
@@ -287,7 +278,6 @@ export function drawMap(container, { mini = false, onSelect } = {}) {
   };
 }
 
-// Compact SVG floorplan specifically for the robot vacuum live overlay (#robotMap)
 export function buildRobotMapSVG() {
   return `<svg viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M0.42,${sy(8.85)} H2.35 V${sy(6.48)} H7.45 V${sy(8.20)} H10.58 V${sy(4.45)} H12.00 V${sy(0.02)} H0 V${sy(4.20)} H0.79 V${sy(7.60)} H0.42 Z"
