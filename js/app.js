@@ -82,10 +82,12 @@ const els = {
   dialog: $('mapWindow'),
   gridTab: $('gridTab'),
   planTab: $('planTab'),
+  storageTab: $('storageTab'),
   close: $('close'),
   drawer: $('drawer'),
   strip: $('strip'),
   largeMap: $('largeMap'),
+  storagePanel: $('storagePanel'),
   here: $('here'),
   mapAction: $('mapAction'),
 };
@@ -504,10 +506,17 @@ els.nextRoom.addEventListener('click', () => {
 function openOverview(tab = 'grid') {
   renderOverviewGrid();
   const isPlan = tab === 'plan';
-  els.gridTab.setAttribute('aria-pressed', String(!isPlan));
+  const isStorage = tab === 'storage';
+  const isGrid = !isPlan && !isStorage;
+  els.gridTab.setAttribute('aria-pressed', String(isGrid));
   els.planTab.setAttribute('aria-pressed', String(isPlan));
-  els.drawer.hidden = isPlan;
+  els.storageTab?.setAttribute('aria-pressed', String(isStorage));
+  els.drawer.hidden = !isGrid;
   els.largeMap.hidden = !isPlan;
+  if (els.storagePanel) els.storagePanel.hidden = !isStorage;
+  if (isStorage) {
+    els.mapAction.textContent = '點擊圖面可在主視窗放大檢視 V8.0 原圖';
+  }
   if (!els.dialog.open) els.dialog.showModal();
   els.fold.setAttribute('aria-expanded', 'true');
   const v = views[state.photoId];
@@ -519,6 +528,14 @@ els.plan.addEventListener('click', () => openOverview('plan'));
 els.mini.addEventListener('click', () => openOverview('plan'));
 els.gridTab.addEventListener('click', () => openOverview('grid'));
 els.planTab.addEventListener('click', () => openOverview('plan'));
+els.storageTab?.addEventListener('click', () => openOverview('storage'));
+els.storagePanel?.querySelectorAll('.storage-card').forEach((card, idx) => {
+  card.addEventListener('click', () => {
+    els.dialog.close();
+    setView('album');
+    goToPhoto(idx === 0 ? 14 : 15);
+  });
+});
 els.close.addEventListener('click', () => els.dialog.close());
 els.dialog.addEventListener('close', () => els.fold.setAttribute('aria-expanded', 'false'));
 els.dialog.addEventListener('click', e => {

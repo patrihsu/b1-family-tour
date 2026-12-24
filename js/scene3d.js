@@ -1,4 +1,4 @@
-// High-craft Three.js PBR 3D engine for B1 / 5F V7.4
+// High-craft Three.js PBR 3D engine for B1 / 5F V8.0 玄關深櫃 C 案
 // Supports both First-Person Walkthrough (3D 漫遊) and Dollhouse Cutaway (全戶剖視)
 import * as THREE from 'three';
 import { CEIL_H, rooms, views, to3D, from3D, viewYawPitch } from './data.js';
@@ -366,28 +366,38 @@ export function createSceneEngine({ walkCanvas, dollCanvas, onRoomChange, onPose
   ));
   ceilingGroup.children[ceilingGroup.children.length - 1].position.set(6.0, 2.5, 16.5);
 
-  // ── 1. ENTRY (玄關) ──
+  // ── 1. ENTRY & V8.0 DEEP STORAGE WALL (玄關落塵區 + B1/B2/C1–C4 深櫃收納牆) ──
+  // Dust-drop zone floor stone accent (落塵區 深 220 cm)
+  addBox(0.02, 2.30, 6.68, 8.88, 0.0, 0.007, mats.workFloor, root, { cast: false });
   addBox(0.62, 1.56, 8.83, 8.90, 0, 2.24, mats.walnut); // front door
   addBox(1.40, 1.44, 8.79, 8.84, 0.92, 1.18, mats.darkMetal); // smart lock
-  addBox(0.02, 0.58, 6.22, 8.85, 0, 3.15, mats.taupeCab); // full-height shoe cabinet
-  // Rounded fluted-oak sideboard (176 × 62 × 85 cm)
-  addBox(0.02, 0.62, 4.62, 5.82, 0, 0.83, mats.flutedOak);
-  addCyl(0.32, 4.62, 0.30, 0.30, 0, 0.83, mats.flutedOak, 24);
-  addCyl(0.32, 5.82, 0.30, 0.30, 0, 0.83, mats.flutedOak, 24);
-  // Travertine top
-  addBox(0.02, 0.63, 4.62, 5.82, 0.83, 0.86, mats.travertine);
-  addCyl(0.32, 4.62, 0.31, 0.31, 0.83, 0.86, mats.travertine, 24);
-  addCyl(0.32, 5.82, 0.31, 0.31, 0.83, 0.86, mats.travertine, 24);
-  // Ceramic vase + moon orb lamp
-  addCyl(0.34, 5.10, 0.08, 0.13, 0.86, 1.12, mats.ceramic, 18);
-  const orbLamp = new THREE.Mesh(new THREE.SphereGeometry(0.145, 24, 24), mats.orbLight);
-  orbLamp.position.set(0.36, 1.00, 9.0 - 5.62);
-  root.add(orbLamp);
+
+  // B1 鞋櫃 (130 × 38 × 330 cm, 含下掀椅槽)
+  addBox(0.02, 0.40, 7.60, 8.88, 0.08, 3.30, mats.taupeCab);
+  addBox(0.02, 0.36, 7.60, 8.88, 0.0, 0.08, mats.darkMetal); // recessed toe-kick
+  addBox(0.39, 0.41, 7.72, 8.20, 0.42, 0.46, mats.walnut); // fold-down bench accent bar (收起狀態)
+
+  // B2 電子衣櫥預留 (60 × 70 cm, 鏡面深灰機身 + 上櫃至 330 cm)
+  const stylerMat = new THREE.MeshStandardMaterial({ color: 0x262d32, roughness: 0.18, metalness: 0.62 });
+  addBox(0.02, 0.72, 7.00, 7.60, 0.02, 2.02, stylerMat);
+  addBox(0.715, 0.725, 7.29, 7.31, 0.04, 2.00, mats.darkMetal); // double-door seam
+  addBox(0.02, 0.72, 7.00, 7.60, 2.04, 3.30, mats.taupeCab); // upper cabinet above B2
+
+  // C1–C4 玄關深櫃收納牆 (總寬 280 × 深 75 × 高 330 cm，比電子衣櫥向外多 5 cm)
+  // C1 行李 80 (6.20–7.00), C2 球具 75 (5.45–6.20), C3 滑雪 60 (4.85–5.45), C4 家事 65 (4.20–4.85)
+  addBox(0.02, 0.77, 4.20, 7.00, 0.08, 3.30, mats.taupeCab);
+  addBox(0.02, 0.73, 4.20, 7.00, 0.0, 0.08, mats.darkMetal); // recessed toe-kick
+  // Crisp vertical shadow-gap door reveals separating C1 / C2 / C3 / C4
+  [6.20, 5.45, 4.85].forEach(syLine => {
+    addBox(0.768, 0.778, syLine - 0.008, syLine + 0.008, 0.08, 3.30, mats.darkMetal, root, { cast: false });
+  });
+  // Horizontal upper-cabinet reveal at H = 2.45 m (冬被 / 換季上櫃分層)
+  addBox(0.768, 0.778, 4.20, 7.00, 2.445, 2.46, mats.darkMetal, root, { cast: false });
 
   // ── 2. LIVING ROOM (客廳) ──
-  // Floating walnut TV lowboard (330 × 50 cm) + bottom glow
-  addBox(0.02, 0.48, 0.45, 3.75, 0.28, 0.60, mats.walnut);
-  const tvGlow = addBox(0.04, 0.44, 0.50, 3.70, 0.255, 0.275, mats.coveLight, root, { cast: false, receive: false });
+  // Floating walnut TV lowboard (340 × 46 cm, clear gap from C4 at Y=4.20) + bottom glow
+  addBox(0.02, 0.48, 0.45, 3.85, 0.28, 0.60, mats.walnut);
+  const tvGlow = addBox(0.04, 0.44, 0.50, 3.80, 0.255, 0.275, mats.coveLight, root, { cast: false, receive: false });
   // 85" wall-mounted TV
   addBox(0.02, 0.06, 1.22, 3.12, 0.90, 1.98, mats.darkMetal);
   addBox(0.06, 0.075, 1.24, 3.10, 0.92, 1.96, mats.tvScreen, root, { cast: false });
@@ -409,29 +419,29 @@ export function createSceneEngine({ walkCanvas, dollCanvas, onRoomChange, onPose
   addBox(3.74, 3.90, 1.38, 1.84, 0.40, 0.74, mats.linen);
   addBox(3.74, 3.90, 0.76, 1.22, 0.40, 0.74, mats.linen);
 
-  // ── 3. DINING & ISLAND (餐廳中島) ──
+  // ── 3. DINING & ISLAND (餐廳中島: 距 C1–C4 櫃面約 182 cm，距主衛西牆 156 cm) ──
   // Monolithic travertine island (180 × 85 × 90 cm)
-  addBox(2.75, 4.55, 4.60, 5.45, 0, 0.90, mats.travertine);
-  addBox(2.96, 3.48, 4.82, 5.24, 0.76, 0.91, mats.darkMetal); // sink
-  addCyl(3.22, 5.30, 0.018, 0.018, 0.90, 1.24, mats.darkMetal, 12); // faucet stem
-  addBox(3.20, 3.24, 5.08, 5.30, 1.22, 1.25, mats.darkMetal); // faucet spout
+  addBox(2.60, 4.40, 4.60, 5.45, 0, 0.90, mats.travertine);
+  addBox(2.81, 3.33, 4.82, 5.24, 0.76, 0.91, mats.darkMetal); // sink
+  addCyl(3.07, 5.30, 0.018, 0.018, 0.90, 1.24, mats.darkMetal, 12); // faucet stem
+  addBox(3.05, 3.09, 5.08, 5.30, 1.22, 1.25, mats.darkMetal); // faucet spout
   // Recessed walnut niche on south face
-  addBox(3.00, 4.32, 4.59, 4.72, 0.56, 0.78, mats.walnut);
-  const nicheGlow = addBox(3.02, 4.30, 4.60, 4.64, 0.76, 0.775, mats.coveLight, root, { cast: false, receive: false });
-  [3.35, 3.68, 4.02].forEach((bx, idx) => addCyl(bx, 4.66, 0.06, 0.045, 0.56, 0.65 + idx * 0.015, mats.ceramicLight, 14));
+  addBox(2.85, 4.17, 4.59, 4.72, 0.56, 0.78, mats.walnut);
+  const nicheGlow = addBox(2.87, 4.15, 4.60, 4.64, 0.76, 0.775, mats.coveLight, root, { cast: false, receive: false });
+  [3.20, 3.53, 3.87].forEach((bx, idx) => addCyl(bx, 4.66, 0.06, 0.045, 0.56, 0.65 + idx * 0.015, mats.ceramicLight, 14));
   // 2 woven bar stools
-  [3.32, 4.02].forEach(sx => {
+  [3.17, 3.87].forEach(sx => {
     addBox(sx - 0.17, sx + 0.17, 4.18, 4.48, 0.60, 0.64, mats.linen);
     [[-0.14, -0.12], [0.14, -0.12], [-0.14, 0.12], [0.14, 0.12]].forEach(([dx, dy]) => {
       addBox(sx + dx - 0.018, sx + dx + 0.018, 4.33 + dy - 0.018, 4.33 + dy + 0.018, 0, 0.60, mats.walnut);
     });
   });
   // Attached 4-seat walnut dining table (150 × 85 × 75 cm)
-  addBox(4.55, 6.05, 4.60, 5.45, 0.71, 0.75, mats.walnut);
-  addBox(4.78, 4.86, 4.72, 5.33, 0, 0.71, mats.walnut);
-  addBox(5.78, 5.86, 4.72, 5.33, 0, 0.71, mats.walnut);
+  addBox(4.40, 5.90, 4.60, 5.45, 0.71, 0.75, mats.walnut);
+  addBox(4.63, 4.71, 4.72, 5.33, 0, 0.71, mats.walnut);
+  addBox(5.63, 5.71, 4.72, 5.33, 0, 0.71, mats.walnut);
   // 4 dining chairs
-  [[4.98, 5.72], [5.62, 5.72], [4.98, 4.34], [5.62, 4.34]].forEach(([cx, cy]) => {
+  [[4.83, 5.72], [5.47, 5.72], [4.83, 4.34], [5.47, 4.34]].forEach(([cx, cy]) => {
     addBox(cx - 0.20, cx + 0.20, cy - 0.18, cy + 0.18, 0.42, 0.46, mats.darkMetal);
     const backY = cy > 5 ? cy + 0.15 : cy - 0.18;
     addBox(cx - 0.20, cx + 0.20, backY, backY + 0.04, 0.46, 0.80, mats.darkMetal);
@@ -440,10 +450,10 @@ export function createSceneEngine({ walkCanvas, dollCanvas, onRoomChange, onPose
     });
   });
   // Linear pendant light over island/dining
-  addBox(3.75, 5.35, 4.98, 5.06, 1.98, 2.02, mats.darkMetal);
-  const pendantGlow = addBox(3.80, 5.30, 4.99, 5.05, 1.965, 1.985, mats.orbLight, root, { cast: false, receive: false });
-  addBox(4.02, 4.04, 5.01, 5.03, 2.02, CEIL_H, mats.darkMetal, root, { cast: false });
-  addBox(5.06, 5.08, 5.01, 5.03, 2.02, CEIL_H, mats.darkMetal, root, { cast: false });
+  addBox(3.60, 5.20, 4.98, 5.06, 1.98, 2.02, mats.darkMetal);
+  const pendantGlow = addBox(3.65, 5.15, 4.99, 5.05, 1.965, 1.985, mats.orbLight, root, { cast: false, receive: false });
+  addBox(3.87, 3.89, 5.01, 5.03, 2.02, CEIL_H, mats.darkMetal, root, { cast: false });
+  addBox(4.91, 4.93, 5.01, 5.03, 2.02, CEIL_H, mats.darkMetal, root, { cast: false });
 
   // Pantry cabinets east of guest bath
   addBox(5.55, 7.36, 7.75, 8.85, 0, 3.05, mats.taupeCab);
@@ -703,11 +713,12 @@ export function createSceneEngine({ walkCanvas, dollCanvas, onRoomChange, onPose
   rRing.position.y = 0.092;
   robotGroup.add(rBody, rRing);
   const robotPath = [
-    [0.80, 5.90], [0.80, 4.10], [2.40, 4.10], [2.40, 3.60],
+    [0.98, 4.52], [0.98, 4.05], [2.30, 4.05], [2.30, 3.60],
     [1.10, 3.60], [1.10, 2.95], [3.05, 2.95], [3.05, 2.00],
     [1.10, 2.00], [1.10, 0.85], [2.30, 0.85], [2.30, 3.70],
     [4.40, 3.70], [4.40, 4.05], [6.20, 4.05], [6.20, 5.95],
-    [2.10, 5.95], [1.45, 7.60], [1.45, 6.20], [0.80, 5.90],
+    [2.05, 5.95], [1.50, 7.60], [1.50, 6.20], [1.15, 5.80],
+    [1.15, 4.52], [0.98, 4.52],
   ];
   let robotOn = false, robotProg = 0;
   robotGroup.position.set(robotPath[0][0], 0.005, 9.0 - robotPath[0][1]);
@@ -736,7 +747,7 @@ export function createSceneEngine({ walkCanvas, dollCanvas, onRoomChange, onPose
   let activeViewId = 1;
   let matchActive = false;
 
-  const wPos = new THREE.Vector3(1.42, 1.48, 9.0 - 7.65);
+  const wPos = new THREE.Vector3(1.48, 1.48, 9.0 - 7.65);
   let wYaw = 0, wPitch = 0, wFov = 56;
   let walkGoal = null; // { pos: Vector3, yaw, pitch, fov, t, dur, startPos, startYaw, startPitch, startFov }
   const keys = new Set();
@@ -817,11 +828,14 @@ export function createSceneEngine({ walkCanvas, dollCanvas, onRoomChange, onPose
   function clampWalk(px, py) {
     let x = Math.max(0.24, Math.min(11.76, px));
     let y = Math.max(-0.98, Math.min(8.62, py));
+    // Keep clear of V8.0 deep storage wall (C1–C4 depth 75 cm + B2 70 cm)
+    if (y > 4.10 && y < 7.62 && x < 0.96) x = 0.96;
+    // Keep clear of B1 shoe cabinet (38 cm)
+    if (y >= 7.62 && x < 0.58) x = 0.58;
     // Keep out of south balcony unless west side
     if (y < 0.20 && x > 3.45) y = 0.20;
     // Keep out of structural guest-bath north-east column
     if (x > 3.45 && x < 4.78 && y > 7.65) y = 7.65;
-    // Allow stepping into study through north opening when door is open
     return [x, y];
   }
 

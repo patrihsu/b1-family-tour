@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>間日 · B1 5F AI 住戶空間模擬</title>
+  <meta name="description" content="以 AI 虛擬住戶模擬 B1 / 5F V7.4 原案與 V8.0 玄關深櫃 C 案的 56 天日常動線、收納效率與空間好用度。">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgZmlsbD0iIzFmNTEzZiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQsMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y2ZjVmMSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0yIDQwVjEzTDIwIDN2MzdNOCA0MFYxN2w2LTN2MjZtNi0zMCAxNyA5djIxTTI1LjUgMTN2MjdtNS44LTI0djI0TTEgNDBoMzciLz48L3N2Zz4K" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/sim.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="simApp">
+  <!-- Top Bar -->
+  <header class="sim-header">
+    <div class="sim-brand">
+      <h1>間日</h1>
+      <span class="sim-sep"></span>
+      <span class="sim-project">B1 / 5F · V8.0 空間檢視</span>
+      <a class="sim-back" href="./index.html" title="回到 B1 / 5F 設計圖與 3D 漫遊">← 回到空間導覽</a>
+    </div>
+    <nav class="sim-plans" aria-label="模擬方案切換">
+      <button type="button" data-plan="A" aria-pressed="false">A 原案</button>
+      <button type="button" data-plan="B" aria-pressed="false">B 原案・適應</button>
+      <button type="button" data-plan="C" aria-pressed="true">C 改案</button>
+      <button type="button" data-plan="D" aria-pressed="false">D 改案・適應</button>
+      <button type="button" id="compareBtn" aria-pressed="false">對照A同任務</button>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="sim-main">
+    <!-- Left: 3D Viewport -->
+    <section class="sim-stage-col" aria-label="3D 空間模擬視窗">
+      <div class="sim-viewport">
+        <canvas id="simCanvas" aria-label="B1 5F 3D 住戶動線即時模擬"></canvas>
+        <div id="avatarLabels" class="sim-labels" aria-hidden="false"></div>
+
+        <!-- Top-Left Camera Controls -->
+        <div class="sim-cam-bar" role="group" aria-label="鏡頭視角">
+          <button type="button" data-cam="free" aria-pressed="true">自由</button>
+          <button type="button" data-cam="top" aria-pressed="false">俯視</button>
+          <button type="button" data-cam="follow" aria-pressed="false">跟隨</button>
+          <button type="button" data-cam="eye" aria-pressed="false">人物眼高</button>
+          <select id="presetSelect" aria-label="室內預設視角">
+            <option value="">室內視角 ▾</option>
+            <option value="overview">全戶等角鳥瞰</option>
+            <option value="entry">玄關落塵與深櫃牆</option>
+            <option value="living">客廳沙發與電視牆</option>
+            <option value="island">水槽中島與餐桌</option>
+            <option value="study">雙人玻璃書房</option>
+            <option value="master">主臥與更衣區</option>
+          </select>
+        </div>
+
+        <!-- Optional Compare Overlay (對照A同任務) -->
+        <aside id="compareCard" class="sim-compare-card" hidden>
+          <div class="cmp-head">
+            <strong>V8.0 C 改案 vs V7.4 A 原案 · 同任務對照</strong>
+            <button type="button" id="cmpQuickSwap" title="快速切換 C 改案與 A 原案格局">切換檢視原案</button>
+          </div>
+          <div id="cmpMetrics" class="cmp-grid"></div>
+        </aside>
+
+        <!-- Bottom-Left Live Activity Badge -->
+        <div id="liveBadge" class="sim-live-badge">使用 · 客廳 / 沙發主座 · 映文</div>
+
+        <!-- Bottom-Right Viewport Toggles -->
+        <div class="sim-view-toggles" role="group" aria-label="顯示選項">
+          <button type="button" id="toggleTrails" aria-pressed="true">移動軌跡</button>
+          <button type="button" id="toggleWalls" aria-pressed="false">立起牆面</button>
+          <button type="button" id="toggleDetail" aria-pressed="true">細緻</button>
+        </div>
+      </div>
+
+      <!-- Bottom Playback & 24h Timeline Bar -->
+      <div class="sim-controls">
+        <div class="sim-ctrl-row">
+          <div class="sim-ctrl-left">
+            <select id="daySelect" aria-label="選擇模擬日"></select>
+            <time id="simClock" class="sim-clock">16:08:00</time>
+          </div>
+          <div class="sim-ctrl-mid">
+            <button type="button" id="prevEv" title="上一個事件" aria-label="上一個事件">‹</button>
+            <button type="button" id="stepBack" title="倒轉 1 分鐘">−1 m</button>
+            <button type="button" id="playPause" class="primary" aria-pressed="true">暫停</button>
+            <button type="button" id="stepFwd" title="快進 1 分鐘">+1 m</button>
+            <button type="button" id="nextEv" title="下一個事件" aria-label="下一個事件">›</button>
+            <select id="speedSelect" aria-label="模擬倍速">
+              <option value="1">1×</option>
+              <option value="15">15×</option>
+              <option value="60">60×</option>
+              <option value="180" selected>180×</option>
+              <option value="600">600×</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 24h Color-Coded Scrubber -->
+        <div class="sim-timeline-wrap">
+          <div id="timelineTrack" class="sim-timeline-track" role="slider" aria-label="24 小時活動時間軸" aria-valuemin="0" aria-valuemax="86400" tabindex="0">
+            <div id="timelineSegs" class="sim-timeline-segs"></div>
+            <div id="timelineCursor" class="sim-timeline-cursor"></div>
+          </div>
+          <div class="sim-timeline-ticks">
+            <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Resident State & Event Timeline -->
+    <aside class="sim-sidebar" aria-label="住戶狀態與今日事件">
+      <div id="planSubtitle" class="sb-subtitle">C 改案 (V8.0) / 玄關深櫃收納牆</div>
+
+      <div id="residentTabs" class="sb-residents" role="tablist" aria-label="切換住戶"></div>
+
+      <div class="sb-card">
+        <div class="sb-ev-head">
+          <h2 id="evTitle">各自休息</h2>
+          <span id="evStatus" class="sb-status">使用</span>
+        </div>
+        <div id="evMeta" class="sb-meta">16:05:00 – 17:52:00 · 4.4 m</div>
+        <p id="evNote" class="sb-note"></p>
+        <div class="sb-jump-row">
+          <button type="button" id="jumpWalk">開始走</button>
+          <button type="button" id="jumpArrive">抵達使用</button>
+        </div>
+        <div id="stateStrip" class="sb-state-strip"></div>
+
+        <details id="inspectDetails" class="sb-details">
+          <summary>查看選擇、狀態與對照</summary>
+          <div id="inspectBody" class="sb-details-body"></div>
+        </details>
+      </div>
+
+      <div class="sb-events-head">
+        <h3>今日事件</h3>
+        <select id="catFilter" aria-label="篩選活動類型">
+          <option value="all">全部活動</option>
+          <option value="storage">玄關與收納</option>
+          <option value="living">起居與書房</option>
+          <option value="kitchen">餐廚與訪客</option>
+          <option value="bath">衛浴與私密</option>
+          <option value="wait">等待與瓶頸</option>
+        </select>
+      </div>
+
+      <div id="eventList" class="sb-event-list" role="list"></div>
+    </aside>
+  </div>
+
+  <!-- Footer Legend -->
+  <footer class="sim-footer">
+    <span>左鍵旋轉 · 右鍵平移 · 滾輪縮放 · 空白鍵暫停 ／ 深綠為活動，橘色為等待，私密時段隱去人物。</span>
+    <span>四組共 56 個模擬日 · B1 5F 同一對虛擬住戶</span>
+  </footer>
+</div>
+
+<script type="module" src="./js/sim-app.js"></script>
+</body>
+</html>

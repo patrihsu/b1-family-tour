@@ -1,4 +1,4 @@
-// Interactive architectural SVG floorplan for B1 / 5F V7.4
+// Interactive architectural SVG floorplan for B1 / 5F V8.0 玄關深櫃 C 案
 // Used for both #mini (top-left live minimap in 3D Walkthrough) and #largeMap (空間總覽 modal)
 import { rooms } from './data.js';
 
@@ -18,6 +18,21 @@ function buildFloorplanSVG(mini = false) {
     `<polygon class="fp-room-hit" data-room="${r.id}" points="${polyPoints(r.poly)}"><title>${r.name}</title></polygon>`
   ).join('');
 
+  const cabLabels = mini ? '' : `
+    <g font-family="system-ui, sans-serif" font-size="0.22" font-weight="600" text-anchor="middle" fill="#2c3531" pointer-events="none">
+      <text x="0.22" y="${sy(8.22)}">B1</text>
+      <text x="0.39" y="${sy(7.24)}" fill="#f2efe9">B2</text>
+      <text x="0.41" y="${sy(6.54)}">C1</text>
+      <text x="0.41" y="${sy(5.76)}">C2</text>
+      <text x="0.41" y="${sy(5.09)}">C3</text>
+      <text x="0.41" y="${sy(4.46)}">C4</text>
+    </g>
+    <g font-family="system-ui, sans-serif" font-size="0.18" fill="#5e554a" text-anchor="middle" pointer-events="none">
+      <text x="1.52" y="${sy(6.88)}">148 cm</text>
+      <text x="1.70" y="${sy(5.08)}">182 cm</text>
+      <text x="6.66" y="${sy(5.08)}">156 cm</text>
+    </g>`;
+
   return `<svg viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <pattern id="fp-tile-${mini ? 'm' : 'l'}" width="0.6" height="0.6" patternUnits="userSpaceOnUse">
@@ -33,11 +48,14 @@ function buildFloorplanSVG(mini = false) {
     <polygon points="0,0 4.65,0 4.65,1.05 5.45,1.05 5.45,0.78 10.60,0.78 10.60,0.78 12.00,0.78 12.00,9.00 0,9.00" fill="#ebe3d5"/>
     <rect x="0" y="0" width="12.0" height="9.0" fill="url(#fp-tile-${mini ? 'm' : 'l'})" opacity="0.7"/>
 
-    <!-- Landscape balcony wood deck (south-west) -->
+    <!-- Entry dust-drop zone (落塵區 深 220 cm) -->
+    <rect x="0.04" y="${sy(8.88)}" width="2.26" height="2.20" fill="#dce4df" opacity="0.72"/>
+
+    <!-- Landscape balcony wood deck (south-west, ~1 坪) -->
     <rect x="0.0" y="${sy(0.0)}" width="3.60" height="1.18" fill="url(#fp-wood-${mini ? 'm' : 'l'})" stroke="#7d6e5c" stroke-width="0.04"/>
 
-    <!-- Work balcony tile floor (north-east) -->
-    <rect x="10.60" y="${sy(8.20)}" width="1.40" height="3.75" fill="#dcd4c6"/>
+    <!-- Work balcony tile floor (north-east, ~2 坪) -->
+    <rect x="10.60" y="${sy(8.20)}" width="1.40" height="3.75" fill="#d9e7e4"/>
 
     <!-- Wet area subtle stone tint -->
     <rect x="2.35" y="${sy(7.75)}" width="3.10" height="1.27" fill="#ded5c5"/>
@@ -49,14 +67,20 @@ function buildFloorplanSVG(mini = false) {
 
     <!-- Architectural furniture linework -->
     <g fill="#d3c8b6" stroke="#6d6152" stroke-width="${fsw}">
-      <!-- Entry shoe cabinet -->
-      <rect x="0.04" y="${sy(8.85)}" width="0.54" height="2.65" fill="#cfc3b0"/>
+      <!-- V8.0 B1 Shoe Cabinet (130 x 38 cm, incl. fold-down bench) -->
+      <rect x="0.04" y="${sy(8.88)}" width="0.38" height="1.28" fill="#cfc3b0"/>
+      <!-- V8.0 B2 Electronic Wardrobe Reserve (60 x 70 cm) -->
+      <rect x="0.04" y="${sy(7.60)}" width="0.70" height="0.60" fill="#32464f" stroke="#1e2d33"/>
+      <!-- V8.0 C1–C4 Deep Storage Wall (280 x 75 x 330 cm) -->
+      <rect x="0.04" y="${sy(7.00)}" width="0.75" height="0.80" fill="#b7d4c4" stroke="#4f6c5d"/>
+      <rect x="0.04" y="${sy(6.20)}" width="0.75" height="0.75" fill="#e5cba0" stroke="#7d6744"/>
+      <rect x="0.04" y="${sy(5.45)}" width="0.75" height="0.60" fill="#bad0e3" stroke="#536b80"/>
+      <rect x="0.04" y="${sy(4.85)}" width="0.75" height="0.65" fill="#d2c4de" stroke="#695a76"/>
+
       <!-- Living room rug -->
       <rect x="1.15" y="${sy(3.15)}" width="2.55" height="2.75" rx="0.06" fill="#dfd5c3" stroke="#9e907c" stroke-width="0.025"/>
-      <!-- Fluted rounded sideboard -->
-      <rect x="0.04" y="${sy(6.10)}" width="0.60" height="1.76" rx="0.22" fill="#c7b59c"/>
       <!-- TV floating lowboard -->
-      <rect x="0.04" y="${sy(3.75)}" width="0.46" height="3.30" fill="#8f7256"/>
+      <rect x="0.04" y="${sy(3.85)}" width="0.46" height="3.40" fill="#8f7256"/>
       <!-- 85" TV line -->
       <line x1="0.10" y1="${sy(3.05)}" x2="0.10" y2="${sy(1.15)}" stroke="#29251f" stroke-width="0.07"/>
       <!-- Low coffee table (140 x 90) -->
@@ -67,18 +91,18 @@ function buildFloorplanSVG(mini = false) {
       <line x1="3.26" y1="${sy(2.15)}" x2="4.18" y2="${sy(2.15)}" stroke="#8d8070" stroke-width="0.02"/>
       <line x1="3.26" y1="${sy(1.32)}" x2="4.18" y2="${sy(1.32)}" stroke="#8d8070" stroke-width="0.02"/>
 
-      <!-- Sink Island (180 x 85) + 2 stools -->
-      <rect x="2.75" y="${sy(5.45)}" width="1.80" height="0.85" fill="#d8cfc0"/>
-      <rect x="2.95" y="${sy(5.26)}" width="0.52" height="0.42" fill="#8d8a84"/>
-      <circle cx="3.30" cy="${sy(4.32)}" r="0.17" fill="#5b5044"/>
-      <circle cx="4.02" cy="${sy(4.32)}" r="0.17" fill="#5b5044"/>
+      <!-- Sink Island (180 x 85, 182 cm from C3/C4 front) + 2 stools -->
+      <rect x="2.60" y="${sy(5.45)}" width="1.80" height="0.85" fill="#d8cfc0"/>
+      <rect x="2.80" y="${sy(5.26)}" width="0.52" height="0.42" fill="#8d8a84"/>
+      <circle cx="3.15" cy="${sy(4.32)}" r="0.17" fill="#5b5044"/>
+      <circle cx="3.87" cy="${sy(4.32)}" r="0.17" fill="#5b5044"/>
 
-      <!-- Dining table (150 x 85) + 4 chairs -->
-      <rect x="4.55" y="${sy(5.45)}" width="1.50" height="0.85" fill="#9c7b5b"/>
-      <rect x="4.80" y="${sy(5.84)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
-      <rect x="5.45" y="${sy(5.84)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
-      <rect x="4.80" y="${sy(4.50)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
-      <rect x="5.45" y="${sy(4.50)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
+      <!-- Dining table (150 x 85, 156 cm from master bath wall) + 4 chairs -->
+      <rect x="4.40" y="${sy(5.45)}" width="1.50" height="0.85" fill="#9c7b5b"/>
+      <rect x="4.65" y="${sy(5.84)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
+      <rect x="5.30" y="${sy(5.84)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
+      <rect x="4.65" y="${sy(4.50)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
+      <rect x="5.30" y="${sy(4.50)}" width="0.36" height="0.30" rx="0.03" fill="#4f463c"/>
 
       <!-- Dual study desk (240 x 65) + 2 chairs -->
       <rect x="4.38" y="${sy(2.80)}" width="0.65" height="2.40" fill="#8f6c4a"/>
@@ -130,6 +154,8 @@ function buildFloorplanSVG(mini = false) {
       <rect x="10.65" y="${sy(5.70)}" width="0.42" height="0.88" fill="#bab2a6"/>
     </g>
 
+    ${cabLabels}
+
     <!-- Door swing arcs -->
     <g fill="none" stroke="#857869" stroke-width="0.03" opacity="0.8">
       <!-- Front door -->
@@ -161,44 +187,35 @@ function buildFloorplanSVG(mini = false) {
 
     <!-- Solid walls & structural columns -->
     <g fill="#2f2a24">
-      <!-- West exterior wall -->
       <rect x="-0.22" y="${sy(9.05)}" width="0.22" height="10.25"/>
-      <!-- East exterior wall -->
       <rect x="12.00" y="${sy(9.05)}" width="0.26" height="9.05"/>
-      <!-- North exterior wall -->
       <rect x="-0.22" y="${sy(9.05)}" width="12.48" height="0.20"/>
-      <!-- Structural columns -->
       <rect x="3.55" y="${sy(8.90)}" width="1.15" height="1.12"/>
       <rect x="6.58" y="${sy(3.52)}" width="0.34" height="3.52"/>
       <rect x="11.65" y="${sy(8.95)}" width="0.62" height="0.80"/>
       <rect x="11.60" y="${sy(0.42)}" width="0.64" height="0.62"/>
-      <!-- Pipe shaft in master bath -->
       <rect x="9.75" y="${sy(6.42)}" width="0.83" height="0.87" fill="#5b5349"/>
       <path d="M9.75,${sy(6.42)} L10.58,${sy(5.55)} M10.58,${sy(6.42)} L9.75,${sy(5.55)}" stroke="#ebe3d5" stroke-width="0.06"/>
     </g>
 
     <!-- Interior partition walls -->
     <g fill="none" stroke="#363029" stroke-width="0.14" stroke-linecap="square">
-      <!-- Guest bath shell (south, west, east) -->
       <line x1="2.35" y1="${sy(6.48)}" x2="2.35" y2="${sy(7.75)}"/>
       <line x1="2.35" y1="${sy(7.75)}" x2="5.45" y2="${sy(7.75)}"/>
       <line x1="5.45" y1="${sy(7.75)}" x2="5.45" y2="${sy(6.48)}"/>
       <line x1="2.35" y1="${sy(6.48)}" x2="2.62" y2="${sy(6.48)}"/>
       <line x1="3.38" y1="${sy(6.48)}" x2="5.45" y2="${sy(6.48)}"/>
 
-      <!-- Kitchen enclosure -->
       <line x1="7.45" y1="${sy(6.48)}" x2="7.45" y2="${sy(8.20)}"/>
       <line x1="7.45" y1="${sy(8.20)}" x2="10.60" y2="${sy(8.20)}"/>
       <line x1="10.60" y1="${sy(8.20)}" x2="10.60" y2="${sy(7.55)}"/>
       <line x1="10.60" y1="${sy(6.72)}" x2="10.60" y2="${sy(4.45)}"/>
 
-      <!-- Master bath shell -->
       <line x1="7.45" y1="${sy(6.42)}" x2="10.60" y2="${sy(6.42)}"/>
       <line x1="7.45" y1="${sy(6.42)}" x2="7.45" y2="${sy(4.45)}"/>
       <line x1="7.45" y1="${sy(4.45)}" x2="9.02" y2="${sy(4.45)}"/>
       <line x1="9.82" y1="${sy(4.45)}" x2="12.00" y2="${sy(4.45)}"/>
 
-      <!-- Bedroom 2 walls -->
       <line x1="6.62" y1="${sy(3.50)}" x2="6.62" y2="${sy(0.0)}"/>
       <line x1="9.42" y1="${sy(3.50)}" x2="9.42" y2="${sy(0.0)}"/>
       <line x1="7.48" y1="${sy(3.50)}" x2="9.42" y2="${sy(3.50)}"/>
@@ -233,7 +250,6 @@ export function drawMap(container, { mini = false, onSelect } = {}) {
   const tags = [];
 
   if (!mini) {
-    // Place clickable room labels positioned accurately over the exact SVG stage box
     rooms.forEach(r => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -263,7 +279,6 @@ export function drawMap(container, { mini = false, onSelect } = {}) {
       if (camPose && cone) {
         const cx = camPose.x;
         const cy = sy(camPose.y);
-        // yaw: 0 = North (+Y in plan, -Y in SVG), +PI/2 = East (+X)
         const deg = (camPose.yaw * 180) / Math.PI;
         cone.setAttribute('transform', `translate(${cx.toFixed(2)},${cy.toFixed(2)}) rotate(${deg.toFixed(1)})`);
       }
@@ -275,11 +290,11 @@ export function drawMap(container, { mini = false, onSelect } = {}) {
 // Compact SVG floorplan specifically for the robot vacuum live overlay (#robotMap)
 export function buildRobotMapSVG() {
   return `<svg viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M0,${sy(8.85)} H2.35 V${sy(6.48)} H7.45 V${sy(8.20)} H10.58 V${sy(4.45)} H12.00 V${sy(0.02)} H0 Z"
+    <path d="M0.42,${sy(8.85)} H2.35 V${sy(6.48)} H7.45 V${sy(8.20)} H10.58 V${sy(4.45)} H12.00 V${sy(0.02)} H0 V${sy(4.20)} H0.79 V${sy(7.60)} H0.42 Z"
       fill="#efe7d8" stroke="#8a7a66" stroke-width="0.14"/>
     <polyline id="rmPlan" fill="none" stroke="#b9ad9a" stroke-width="0.09" stroke-dasharray="0.18 0.2"/>
     <polyline id="rmDone" fill="none" stroke="#3c8ee6" stroke-opacity="0.52" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle id="rmDock" cx="0.80" cy="${sy(5.90)}" r="0.26" fill="#2b2b2d" stroke="#fff" stroke-width="0.08"/>
-    <circle id="rmBot" cx="0.80" cy="${sy(5.90)}" r="0.30" fill="#1565d8" stroke="#fff" stroke-width="0.10"/>
+    <circle id="rmDock" cx="0.98" cy="${sy(4.52)}" r="0.26" fill="#2b2b2d" stroke="#fff" stroke-width="0.08"/>
+    <circle id="rmBot" cx="0.98" cy="${sy(4.52)}" r="0.30" fill="#1565d8" stroke="#fff" stroke-width="0.10"/>
   </svg>`;
 }
