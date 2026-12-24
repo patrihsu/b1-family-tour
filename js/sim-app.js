@@ -48,7 +48,7 @@ const state = {
   planId: 'C',
   dayId: 7, // Default D07 週日 (瑜伽伸展 + 家人訪茶 + 滑雪整備)
   residentId: 'yingwen',
-  simSec: hms(9, 0, 30), // Opens at lively 09:00 morning scene (映文瑜伽伸展 + 致宇沙發看球賽!)
+  simSec: hms(9, 0, 30), // Opens at lively 09:00 morning scene (瑋翰瑜伽伸展 + 龍虎沙發看球賽!)
   playing: true,
   speed: 180,
   compareOpen: false,

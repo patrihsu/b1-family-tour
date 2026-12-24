@@ -592,7 +592,7 @@ export function createSimEngine({ canvas, onSelectResident }) {
   let lastSyncArgs = null;
 
   // ══════════════════════════════════════════════════════════════
-  // ARTICULATED GLB VIRTUAL RESIDENTS (許映文 / 林致宇 / 陳佳怡)
+  // ARTICULATED GLB VIRTUAL RESIDENTS (瑋翰 / 龍虎 / 恩恩)
   // ══════════════════════════════════════════════════════════════
   const avatars = {};
   RESIDENTS.forEach(res => {

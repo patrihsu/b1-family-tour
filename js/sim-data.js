@@ -47,8 +47,8 @@ export const PLANS = {
 export const RESIDENTS = [
   {
     id: 'yingwen',
-    name: '許映文',
-    short: '映文',
+    name: '瑋翰',
+    short: '瑋翰',
     shirtColor: 0xc95a38,
     pantsColor: 0x2c343d,
     hairColor: 0x3a261b,
@@ -60,8 +60,8 @@ export const RESIDENTS = [
   },
   {
     id: 'zhiyu',
-    name: '林致宇',
-    short: '致宇',
+    name: '龍虎',
+    short: '龍虎',
     shirtColor: 0x235340,
     pantsColor: 0x8e7c66,
     hairColor: 0x231d19,
@@ -73,8 +73,8 @@ export const RESIDENTS = [
   },
   {
     id: 'jiayi',
-    name: '陳佳怡',
-    short: '佳怡',
+    name: '恩恩',
+    short: '恩恩',
     shirtColor: 0xb87d3b,
     pantsColor: 0x45403b,
     hairColor: 0x472f22,
@@ -421,7 +421,7 @@ export function getDaySchedule(planId, dayId) {
       },
       {
         start: hms(8, 44) + shift, anchor: 'dining_a', title: '假日早午餐', category: 'kitchen',
-        note: '與致宇在中島延伸餐桌共享早午餐，182 cm 寬闊過道視覺通透。',
+        note: '與龍虎在中島延伸餐桌共享早午餐，182 cm 寬闊過道視覺通透。',
         stateChips: ['雙人共餐'],
       },
       {
@@ -452,7 +452,7 @@ export function getDaySchedule(planId, dayId) {
       },
       {
         start: hms(12, 12) + shift, anchor: 'dining_a', title: '假日午餐', category: 'kitchen',
-        note: '與致宇在四人胡桃木餐桌共進午餐，桌面 150×85 cm 充裕舒適。',
+        note: '與龍虎在四人胡桃木餐桌共進午餐，桌面 150×85 cm 充裕舒適。',
         stateChips: ['雙人共餐'],
       },
       {
@@ -480,15 +480,15 @@ export function getDaySchedule(planId, dayId) {
         title: '玄關迎接訪客',
         category: 'storage',
         note: isV80
-          ? '於 220 cm 深落塵區迎接佳怡，客人可坐 B1 下掀椅換室內拖，外套順手掛入 B2 電子衣櫥。'
-          : '在玄關門口迎接佳怡，因無下掀穿鞋椅與電子衣櫥，客人需站立扶牆換鞋、外套暫放沙發。',
+          ? '於 220 cm 深落塵區迎接恩恩，客人可坐 B1 下掀椅換室內拖，外套順手掛入 B2 電子衣櫥。'
+          : '在玄關門口迎接恩恩，因無下掀穿鞋椅與電子衣櫥，客人需站立扶牆換鞋、外套暫放沙發。',
         stateChips: isV80 ? ['落塵區深 220 cm', 'B1 下掀椅展開'] : ['站立換鞋', '外套暫放客廳'],
         compareNote: isV80 ? '落塵區 148 cm 淨寬讓 2–3 人同時迎賓不卡關。' : '缺少穿鞋椅與客用外套掛放點，玄關區略顯侷促。',
       },
       {
         start: hms(14, 30) + shift, anchor: 'dining_a', title: '家人來喝茶', category: 'kitchen',
         note: '三人圍坐四人餐桌與中島品茶聊近況，中島側通道 182 cm 端茶進出不碰撞。',
-        stateChips: ['訪客陳佳怡在席', '待洗 6 件'],
+        stateChips: ['訪客恩恩在席', '待洗 6 件'],
       },
       {
         start: hms(15, 48) + shift, anchor: 'island_prep', title: '訪客離開・整理杯盤', category: 'kitchen',
@@ -556,7 +556,7 @@ export function getDaySchedule(planId, dayId) {
       },
       {
         start: hms(8, 5) + shift, anchor: 'guest_bath', title: '起床盥洗（客衛分流）', category: 'bath', status: 'private',
-        note: '映文正在使用主臥衛浴，致宇直接走往客用衛浴盥洗，雙衛浴設計零排隊等待。',
+        note: '瑋翰正在使用主臥衛浴，龍虎直接走往客用衛浴盥洗，雙衛浴設計零排隊等待。',
         stateChips: ['雙衛分流零等待', '獨立衛浴保留隱私'],
       },
       {
@@ -566,12 +566,12 @@ export function getDaySchedule(planId, dayId) {
       },
       {
         start: hms(8, 44) + shift, anchor: 'dining_b', title: '假日早午餐', category: 'kitchen',
-        note: '在餐桌與映文一起吃早午餐並討論下週滑雪行程。',
+        note: '在餐桌與瑋翰一起吃早午餐並討論下週滑雪行程。',
         stateChips: ['雙人共餐'],
       },
       {
         start: hms(8, 56) + shift, anchor: 'sofa_b', title: '看球賽', category: 'living',
-        note: '坐在方塊模組沙發看 85 吋電視晨間球賽轉播，與地毯區伸展的映文互不干擾。',
+        note: '坐在方塊模組沙發看 85 吋電視晨間球賽轉播，與地毯區伸展的瑋翰互不干擾。',
         stateChips: ['85 吋電視牆', '客廳雙人並行活動'],
       },
       {
@@ -580,10 +580,10 @@ export function getDaySchedule(planId, dayId) {
         category: 'storage',
         status: !isV80 && !isAdapted ? 'wait' : 'use',
         note: isV80
-          ? '於 C3 滑雪深櫃（60×75 cm）直立抽檢兩組 180 cm 雪板、雪杖與上層安全帽，與映文在 C1 並排作業寬敞互不干擾。'
+          ? '於 C3 滑雪深櫃（60×75 cm）直立抽檢兩組 180 cm 雪板、雪杖與上層安全帽，與瑋翰在 C1 並排作業寬敞互不干擾。'
           : (isAdapted
-            ? '為避開映文在次臥整理行李，致宇暫緩清點雪板並挪動空間。'
-            : '映文正在次臥搬行李箱，房間走道不足無法同時抽出 180 cm 雪板，產生等待瓶頸。'),
+            ? '為避開瑋翰在次臥整理行李，龍虎暫緩清點雪板並挪動空間。'
+            : '瑋翰正在次臥搬行李箱，房間走道不足無法同時抽出 180 cm 雪板，產生等待瓶頸。'),
         stateChips: isV80 ? ['C3 滑雪 60×75', '180cm 雪板直立收納'] : ['次臥動線衝突', '等待整理中'],
         compareNote: isV80 ? '280 cm 長收納牆搭配 182 cm 過道，雙人同時整理裝備完全無瓶頸！' : '長型雪板無專屬高櫃，與行李共用次臥時容易互相卡位。',
       },
@@ -594,7 +594,7 @@ export function getDaySchedule(planId, dayId) {
       },
       {
         start: hms(12, 12) + shift, anchor: 'dining_b', title: '假日午餐', category: 'kitchen',
-        note: '享用映文煮的假日午餐。',
+        note: '享用瑋翰煮的假日午餐。',
         stateChips: ['雙人共餐'],
       },
       {
@@ -614,12 +614,12 @@ export function getDaySchedule(planId, dayId) {
       },
       {
         start: hms(14, 30) + shift, anchor: 'dining_b', title: '陪家人喝茶聊天', category: 'kitchen',
-        note: '與映文、佳怡在餐桌品茶交流。',
+        note: '與瑋翰、恩恩在餐桌品茶交流。',
         stateChips: ['訪客在席'],
       },
       {
         start: hms(15, 58) + shift, anchor: 'sofa_b', title: '各自休息', category: 'living',
-        note: '依起居偏好選擇客廳沙發南側，與映文同處客廳但各自滑手機與看書。',
+        note: '依起居偏好選擇客廳沙發南側，與瑋翰同處客廳但各自滑手機與看書。',
         stateChips: ['255×165 模組沙發', '雙人互不干擾'],
       },
       {
@@ -635,7 +635,7 @@ export function getDaySchedule(planId, dayId) {
       {
         start: hms(18, 16) + shift, anchor: 'island_a', title: '想等對方一起吃飯', category: 'kitchen',
         status: 'wait',
-        note: '坐在中島高腳椅邊喝水邊和廚房裡的映文聊天，等待晚餐上桌。',
+        note: '坐在中島高腳椅邊喝水邊和廚房裡的瑋翰聊天，等待晚餐上桌。',
         stateChips: ['中島互動伴廚', '高腳椅兩席'],
       },
       {
@@ -650,7 +650,7 @@ export function getDaySchedule(planId, dayId) {
       },
       {
         start: hms(22, 5) + shift, anchor: 'guest_bath', title: '客衛淋浴（雙衛分流）', category: 'bath', status: 'private',
-        note: '映文在主衛泡澡時，致宇使用客衛玻璃淋浴間，無須排隊。',
+        note: '瑋翰在主衛泡澡時，龍虎使用客衛玻璃淋浴間，無須排隊。',
         stateChips: ['私密時段', '雙衛分流'],
       },
       {
@@ -676,7 +676,7 @@ export function getDaySchedule(planId, dayId) {
       {
         start: hms(14, 24) + shift, anchor: 'dining_c',
         title: '餐桌喝茶吃點心', category: 'kitchen',
-        note: '與映文、致宇在餐桌與中島區悠閒享用下午茶。',
+        note: '與瑋翰、龍虎在餐桌與中島區悠閒享用下午茶。',
         stateChips: ['三人午茶時光'],
       },
       {
@@ -749,7 +749,7 @@ export function getDaySchedule(planId, dayId) {
       compareNote: isV80 ? '家事機具集中玄關側，縮短日常清掃準備時間。' : '掃具置於陽台角落，取放較易與洗衣動線重疊。',
     },
     { start: hms(18, 5) + shift, anchor: 'kitchen_stove', title: '準備平日晚餐', category: 'kitchen', note: '於廚房料理兩菜一湯。', stateChips: ['待洗 4 件'] },
-    { start: hms(18, 55) + shift, anchor: 'dining_a', title: '雙人晚餐', category: 'kitchen', note: '與致宇分享一天工作心得。', stateChips: ['晚間暖光'] },
+    { start: hms(18, 55) + shift, anchor: 'dining_a', title: '雙人晚餐', category: 'kitchen', note: '與龍虎分享一天工作心得。', stateChips: ['晚間暖光'] },
     { start: hms(19, 50) + shift, anchor: 'kitchen_sink', title: '洗碗與整理檯面', category: 'kitchen', note: '將餐具清洗完畢，維持中島淨空。', stateChips: ['待洗 0 件'] },
     { start: hms(20, 25) + shift, anchor: 'sofa_a', title: '客廳追劇與拉筋', category: 'living', note: '在 85 吋電視前享受晚間放鬆時光。', stateChips: ['視距 3.60 m'] },
     { start: hms(22, 0) + shift, anchor: 'master_bath', title: '夜間淋浴保養', category: 'bath', status: 'private', note: '主臥衛浴洗漱。', stateChips: ['私密時段'] },
@@ -759,8 +759,8 @@ export function getDaySchedule(planId, dayId) {
 
   const zhiyuWeekday = [
     { start: hms(0, 0), anchor: 'master_bed_b', title: '睡眠', category: 'living', status: 'sleep', note: '主臥深眠。', stateChips: ['夜間靜音'] },
-    { start: hms(7, 20) + shift, anchor: 'guest_bath', title: '客衛梳洗（雙衛分流）', category: 'bath', status: 'private', note: '與映文同時起床卻免排隊，客衛淋浴快速清醒。', stateChips: ['私密時段', '雙衛分流'] },
-    { start: hms(7, 50) + shift, anchor: 'island_b', title: '中島咖啡與早餐', category: 'kitchen', note: '在中島與映文邊喝咖啡邊看行程。', stateChips: ['中島高腳椅'] },
+    { start: hms(7, 20) + shift, anchor: 'guest_bath', title: '客衛梳洗（雙衛分流）', category: 'bath', status: 'private', note: '與瑋翰同時起床卻免排隊，客衛淋浴快速清醒。', stateChips: ['私密時段', '雙衛分流'] },
+    { start: hms(7, 50) + shift, anchor: 'island_b', title: '中島咖啡與早餐', category: 'kitchen', note: '在中島與瑋翰邊喝咖啡邊看行程。', stateChips: ['中島高腳椅'] },
     {
       start: hms(8, 22) + shift,
       anchor: isV80 ? 'b2_styler' : 'master_closet',
@@ -785,7 +785,7 @@ export function getDaySchedule(planId, dayId) {
       compareNote: isGolfDay ? (isV80 ? '高爾夫球袋搬運動線從 15.8 m 縮短至 2.9 m！' : '長距離搬運球袋經過餐廚區是原案最大痛點之一。') : '雙席並排面向 85 吋電視側採光極佳。',
     },
     { start: hms(9, 10) + shift, anchor: isGolfDay ? 'outside' : 'study_b', title: isGolfDay ? '外出球敘與客戶行程' : '上午深度開發與會議', category: 'living', note: isGolfDay ? '外出進行球敘與商務行程。' : '書房專注作業。', stateChips: isGolfDay ? ['外出中'] : ['書房專注'] },
-    { start: hms(12, 35) + shift, anchor: isGolfDay ? 'outside' : 'dining_b', title: isGolfDay ? '外出中（球敘午餐）' : '在家共進午餐', category: 'kitchen', note: isGolfDay ? '於球場用餐。' : '在餐桌與映文吃午餐。', stateChips: isGolfDay ? ['外出中'] : ['雙人共餐'] },
+    { start: hms(12, 35) + shift, anchor: isGolfDay ? 'outside' : 'dining_b', title: isGolfDay ? '外出中（球敘午餐）' : '在家共進午餐', category: 'kitchen', note: isGolfDay ? '於球場用餐。' : '在餐桌與瑋翰吃午餐。', stateChips: isGolfDay ? ['外出中'] : ['雙人共餐'] },
     { start: hms(13, 45) + shift, anchor: isGolfDay ? 'outside' : 'study_b', title: isGolfDay ? '外出行程返程中' : '下午書房辦公', category: 'living', note: isGolfDay ? '準備傍晚返家。' : '書房視訊與文件撰寫。', stateChips: isGolfDay ? ['返程中'] : ['書房專注'] },
     {
       start: hms(18, 12) + shift,
@@ -809,7 +809,7 @@ export function getDaySchedule(planId, dayId) {
     },
     { start: hms(18, 55) + shift, anchor: 'dining_b', title: '雙人晚餐', category: 'kitchen', note: '在四人餐桌享用晚餐。', stateChips: ['雙人共餐'] },
     { start: hms(19, 55) + shift, anchor: 'study_b', title: '晚間閱讀與整理資料', category: 'living', note: '書房處理收尾與投資研究。', stateChips: ['雙人書房'] },
-    { start: hms(20, 45) + shift, anchor: 'sofa_b', title: '客廳看劇放鬆', category: 'living', note: '與映文窩在沙發看影集。', stateChips: ['客廳 85 吋電視'] },
+    { start: hms(20, 45) + shift, anchor: 'sofa_b', title: '客廳看劇放鬆', category: 'living', note: '與瑋翰窩在沙發看影集。', stateChips: ['客廳 85 吋電視'] },
     { start: hms(22, 15) + shift, anchor: 'guest_bath', title: '客衛淋浴', category: 'bath', status: 'private', note: '客用衛浴淋浴，私密時段隱去人物。', stateChips: ['私密時段'] },
     { start: hms(22, 48) + shift, anchor: 'master_closet', title: '準備明日衣物', category: 'living', note: '在主臥 L 型衣櫃整理明日換洗衣物。', stateChips: ['主臥更衣區'] },
     { start: hms(23, 25), anchor: 'master_bed_b', title: '就寢睡眠', category: 'living', status: 'sleep', note: '入睡休息。', stateChips: ['夜間靜音'] },
